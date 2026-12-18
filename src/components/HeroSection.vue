@@ -10,6 +10,20 @@ const roleIndex = ref(0)
 const currentRole = computed(() => roles[roleIndex.value])
 let roleTimer = null
 
+// Isi kartu kode di bagian hero
+const codeCard = {
+  name: 'Sugeng Harianto',
+  role: 'Software engineer, AI Manager & problem solver',
+  stack: ['Vue', 'Laravel', 'Oracle', 'Java', 'Go'],
+  location: 'Surabaya, Indonesia',
+}
+const codeCardInitials = codeCard.name
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join('')
+  .toUpperCase()
+
 onMounted(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce || roles.length < 2) return
@@ -75,25 +89,24 @@ onBeforeUnmount(() => clearInterval(roleTimer))
             <span class="code-card__file">profil.js</span>
           </div>
 
-          <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">const</span> <span class="tok-var">developer</span> = {
-  <span class="tok-prop">nama</span>: <span class="tok-str">"{{ profile.name }}"</span>,
-  <span class="tok-prop">peran</span>: <span class="tok-str">"{{ profile.role }}"</span>,
-  <span class="tok-prop">stack</span>: [<span class="tok-str">"Vue"</span>, <span class="tok-str">"Vite"</span>, <span class="tok-str">"Node"</span>],
-  <span class="tok-prop">lokasi</span>: <span class="tok-str">"{{ profile.location }}"</span>,
-  <span class="tok-prop">openToWork</span>: <span class="tok-bool">true</span>,
+          <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">const</span> <span class="tok-var">problemSolver</span> = {
+  <span class="tok-prop">nama</span>: <span class="tok-str">"{{ codeCard.name }}"</span>,
+  <span class="tok-prop">peran</span>: <span class="tok-str">"{{ codeCard.role }}"</span>,
+  <span class="tok-prop">stack</span>: [<span v-for="(tech, index) in codeCard.stack" :key="tech"><span class="tok-str">"{{ tech }}"</span>{{ index < codeCard.stack.length - 1 ? ', ' : '' }}</span>],
+  <span class="tok-prop">lokasi</span>: <span class="tok-str">"{{ codeCard.location }}"</span>,
 };</code></pre>
 
           <div class="code-card__footer" aria-hidden="true">
             <img
               v-if="profile.avatar"
               :src="profile.avatar"
-              :alt="`Foto ${profile.name}`"
+              :alt="`Foto ${codeCard.name}`"
               class="code-card__avatar code-card__avatar--img"
             />
-            <span v-else class="code-card__avatar">{{ profile.initials }}</span>
+            <span v-else class="code-card__avatar">{{ codeCardInitials }}</span>
             <div>
-              <strong>{{ profile.name }}</strong>
-              <small>{{ profile.location }}</small>
+              <strong>{{ codeCard.name }}</strong>
+              <small>{{ codeCard.location }}</small>
             </div>
             <span class="code-card__status">
               <span class="status-dot"></span>
@@ -125,9 +138,9 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2.75rem, 5vw, 4.5rem);
+  gap: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .hero__badge {
@@ -225,6 +238,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 /* ---------- Visual kanan ---------- */
 .hero__visual {
   position: relative;
+  min-width: 0;
   padding: 0.75rem;
 }
 
@@ -296,10 +310,10 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
 .code-card__body {
   margin: 0;
-  padding: 1.4rem 1.5rem;
+  padding: 1.3rem 1.15rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: clamp(0.78rem, 1.05vw, 0.88rem);
+  font-size: clamp(0.68rem, 0.85vw, 0.76rem);
   line-height: 1.85;
   color: #cbd5e1;
   tab-size: 2;
@@ -451,7 +465,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
 @media (max-width: 960px) {
   .hero__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 
@@ -479,8 +493,8 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   }
 
   .code-card__body {
-    padding: 1.1rem;
-    font-size: 0.73rem;
+    padding: 1rem 0.85rem;
+    font-size: 0.64rem;
   }
 
   .code-card__footer {
