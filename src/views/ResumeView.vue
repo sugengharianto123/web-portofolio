@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Download, Globe, Mail, MapPin, Phone } from '@lucide/vue'
 import { profile } from '../data/profile'
+import { assetUrl } from '../utils/asset'
 
 const websiteUrl = computed(() => {
   const site = profile.website || ''
@@ -13,7 +14,7 @@ const websiteUrl = computed(() => {
 function downloadResume() {
   if (profile.cvFile) {
     const link = document.createElement('a')
-    link.href = profile.cvFile
+    link.href = assetUrl(profile.cvFile)
     link.download = ''
     document.body.appendChild(link)
     link.click()

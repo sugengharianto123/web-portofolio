@@ -6,11 +6,11 @@ import ThemeToggle from './ThemeToggle.vue'
 import { profile } from '../data/profile'
 
 const links = [
-  { label: 'Tentang', hash: '#about' },
-  { label: 'Keahlian', hash: '#skills' },
-  { label: 'Proyek', hash: '#projects' },
-  { label: 'Pengalaman', hash: '#experience' },
-  { label: 'Kontak', hash: '#contact' },
+  { label: 'About', hash: '#about' },
+  { label: 'Skills', hash: '#skills' },
+  { label: 'Projects', hash: '#projects' },
+  { label: 'Experience', hash: '#experience' },
+  { label: 'Contact', hash: '#contact' },
 ]
 
 const route = useRoute()
@@ -26,6 +26,10 @@ function onScroll() {
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function linkHref(hash) {
+  return router.resolve({ path: '/', hash }).href
 }
 
 function handleNav(hash) {
@@ -94,16 +98,16 @@ watch(
 <template>
   <header class="navbar no-print" :class="{ 'is-scrolled': scrolled }">
     <div class="container navbar__inner">
-      <RouterLink to="/" class="brand" aria-label="Kembali ke beranda" @click="menuOpen = false">
+      <RouterLink to="/" class="brand" aria-label="Back to home" @click="menuOpen = false">
         <span class="brand__mark" aria-hidden="true">{{ profile.initials }}</span>
         <span class="brand__name">{{ profile.name }}<span class="brand__dot">.</span></span>
       </RouterLink>
 
-      <nav class="nav" aria-label="Navigasi utama">
+      <nav class="nav" aria-label="Main navigation">
         <a
           v-for="link in links"
           :key="link.hash"
-          :href="`/${link.hash}`"
+          :href="linkHref(link.hash)"
           class="nav__link"
           :class="{ 'is-active': route.path === '/' && activeHash === link.hash }"
           @click.prevent="handleNav(link.hash)"
@@ -127,7 +131,7 @@ watch(
           class="icon-btn navbar__burger"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
-          :aria-label="menuOpen ? 'Tutup menu' : 'Buka menu'"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
           @click="menuOpen = !menuOpen"
         >
           <X v-if="menuOpen" :size="20" />
@@ -138,11 +142,11 @@ watch(
 
     <Transition name="dropdown">
       <div v-if="menuOpen" id="mobile-menu" class="mobile-menu">
-        <nav class="mobile-menu__nav" aria-label="Navigasi seluler">
+        <nav class="mobile-menu__nav" aria-label="Mobile navigation">
           <a
             v-for="link in links"
             :key="link.hash"
-            :href="`/${link.hash}`"
+            :href="linkHref(link.hash)"
             class="mobile-menu__link"
             :class="{ 'is-active': route.path === '/' && activeHash === link.hash }"
             @click.prevent="handleNav(link.hash)"
@@ -155,7 +159,7 @@ watch(
             @click="menuOpen = false"
           >
             <FileText :size="17" />
-            Lihat Resume
+            View Resume
           </RouterLink>
         </nav>
       </div>

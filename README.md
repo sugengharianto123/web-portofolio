@@ -14,7 +14,8 @@ Website portofolio dan resume pribadi berbasis **Vue 3 + Vite**. Punya halaman p
 - **Responsif**: Tampilan desktop, tablet, dan HP (termasuk menu navigasi seluler).
 - **Formulir kontak tanpa backend**: Membuka aplikasi email pengunjung dengan pesan yang sudah terisi, plus tombol salin email.
 - **Animasi halus**: Efek muncul saat scroll, dan otomatis dikurangi bila pengunjung mengaktifkan *prefers-reduced-motion*.
-- **Siap deploy**: Sudah ada konfigurasi rewrite untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`).
+- **Siap deploy**: Sudah ada konfigurasi rewrite untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`), serta workflow GitHub Actions untuk GitHub Pages (`.github/workflows/deploy.yml`).
+- **100% frontend atau statis**: Tidak ada backend, database, maupun server yang perlu dijalankan. Semua data ada di file JavaScript, dan formulir kontak bekerja lewat aplikasi email pengunjung (`mailto:`).
 
 ## Teknologi
 
@@ -55,16 +56,23 @@ Perintah lain:
 
 ```bash
 npm run build     # build produksi ke folder dist/
-npm run preview   # pratinjau hasil build -> http://localhost:4173
+npm run preview   # pratinjau hasil build -> http://localhost:4173/web-portofolio/
 ```
+
+> Catatan: `npm run build` dan `npm run preview` memakai base path `/web-portofolio/` (nama folder proyek ini). Saat development (`npm run dev`), aplikasi tetap berjalan di root `http://localhost:5173/`. Untuk nama repositori lain, gunakan `VITE_BASE=/nama-repo/ npm run build`.
 
 ## Struktur Folder
 
 ```text
 web-portofolio/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml       # deploy otomatis ke GitHub Pages
 ├── public/
 │   ├── favicon.svg          # ikon tab browser
 │   └── _redirects           # fallback SPA untuk Netlify
+├── scripts/
+│   └── postbuild.mjs        # siapkan 404.html, .nojekyll, dan resume/index.html
 ├── src/
 │   ├── assets/styles/
 │   │   └── main.css         # design system: warna, font, tombol, animasi, print
@@ -77,6 +85,8 @@ web-portofolio/
 │   │   └── reveal.js        # animasi muncul saat scroll (v-reveal)
 │   ├── router/
 │   │   └── index.js         # rute "/" dan "/resume"
+│   ├── utils/
+│   │   └── asset.js         # helper URL aset mengikuti base path
 │   ├── views/
 │   │   ├── HomeView.vue     # halaman portofolio
 │   │   └── ResumeView.vue   # halaman resume + CSS cetak PDF
@@ -141,9 +151,21 @@ Import repositori di Vercel. Pengaturan terdeteksi otomatis (Vite): build comman
 
 Import repositori di Netlify dengan pengaturan: build command `npm run build`, publish directory `dist`. File `public/_redirects` sudah menangani fallback SPA.
 
-### GitHub Pages
+### GitHub Pages (gratis)
 
-Jika dipublikasikan di subfolder (mis. `username.github.io/nama-repo`), tambahkan `base: '/nama-repo/'` di `vite.config.js`. Router sudah memakai `import.meta.env.BASE_URL`, jadi aset dan rute akan mengikuti. Untuk menghindari 404 saat halaman di-refresh di `/resume`, gunakan `createWebHashHistory` atau salin `dist/index.html` menjadi `dist/404.html` pada langkah deploy.
+Aplikasi ini murni frontend/statis, jadi bisa dihosting gratis di GitHub Pages tanpa server.
+
+1. Buat repositori baru di GitHub (misalnya `web-portofolio`), lalu unggah proyek ini ke branch `master` atau `main`.
+2. Buka **Settings > Pages**, pada bagian **Build and deployment** pilih **Source: GitHub Actions**.
+3. Setiap kali ada push ke `master`/`main`, workflow `.github/workflows/deploy.yml` otomatis melakukan build dan deploy. Website tersedia di `https://username.github.io/nama-repo/`.
+4. Base path mengikuti nama repositori secara otomatis lewat `VITE_BASE` (dari langkah `configure-pages`), jadi tidak perlu edit `vite.config.js`.
+
+Detail teknis yang sudah disiapkan:
+
+- `scripts/postbuild.mjs` menyalin `dist/index.html` ke `dist/resume/index.html` agar halaman `/resume` bisa dibuka atau di-refresh langsung, menyalinnya ke `dist/404.html` sebagai fallback rute SPA, dan menambahkan `.nojekyll`.
+- Semua tautan, ikon, serta aset di folder `public/` memakai base path (`assetUrl` di `src/utils/asset.js`), sehingga tetap benar walau diletakkan di subfolder repositori.
+- Jika ingin build lokal dengan nama repositori lain: `VITE_BASE=/nama-repo/ npm run build`, lalu `npm run preview`.
+- Jika memakai domain kustom atau repositori `username.github.io`, `configure-pages` akan memberi base path yang sesuai (`/` untuk user site).
 
 ## Catatan Pengembangan
 

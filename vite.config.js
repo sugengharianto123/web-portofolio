@@ -1,11 +1,27 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
+// Normalisasi base path agar selalu diawali dan diakhiri "/"
+function normalizeBase(value, fallback) {
+  if (value === undefined) return fallback
+  const trimmed = String(value).trim()
+  if (!trimmed || trimmed === '/') return '/'
+  return `/${trimmed.replace(/^\/+|\/+$/g, '')}/`
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  // Saat build/preview, sesuaikan dengan nama repositori GitHub Pages Anda.
+  // Bisa dioverride lewat environment variable VITE_BASE, misalnya:
+  //   VITE_BASE=/portofolio/ npm run build
+  // Di GitHub Actions nilainya diisi otomatis dari pengaturan Pages.
+  base:
+    command === 'build' || isPreview
+      ? normalizeBase(process.env.VITE_BASE, '/web-portofolio/')
+      : '/',
   plugins: [vue()],
   server: {
     port: 5173,
     host: true,
   },
-})
+}))

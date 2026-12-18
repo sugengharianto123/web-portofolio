@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ArrowRight, FileText, Sparkles } from '@lucide/vue'
 import SocialLinks from './SocialLinks.vue'
 import { profile } from '../data/profile'
+import { assetUrl } from '../utils/asset'
 
 const roles = profile.roles?.length ? profile.roles : [profile.role]
 const roleIndex = ref(0)
@@ -100,7 +101,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
           <div class="code-card__footer" aria-hidden="true">
             <img
               v-if="profile.avatar"
-              :src="profile.avatar"
+              :src="assetUrl(profile.avatar)"
               :alt="`Foto ${codeCard.name}`"
               class="code-card__avatar code-card__avatar--img"
             />
