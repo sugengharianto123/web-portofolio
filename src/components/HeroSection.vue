@@ -13,7 +13,6 @@ let roleTimer = null
 // Isi kartu kode di bagian hero
 const codeCard = {
   name: 'Sugeng Harianto',
-  role: 'Software engineer, AI Manager & problem solver',
   stack: ['Vue', 'Laravel', 'Oracle', 'Java', 'Go'],
   location: 'Surabaya, Indonesia',
 }
@@ -86,15 +85,17 @@ onBeforeUnmount(() => clearInterval(roleTimer))
             <span class="code-dot code-dot--red"></span>
             <span class="code-dot code-dot--yellow"></span>
             <span class="code-dot code-dot--green"></span>
-            <span class="code-card__file">profil.js</span>
+            <span class="code-card__file">ProblemSolver.java</span>
           </div>
 
-          <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">const</span> <span class="tok-var">problemSolver</span> = {
-  <span class="tok-prop">nama</span>: <span class="tok-str">"{{ codeCard.name }}"</span>,
-  <span class="tok-prop">peran</span>: <span class="tok-str">"{{ codeCard.role }}"</span>,
-  <span class="tok-prop">stack</span>: [<span v-for="(tech, index) in codeCard.stack" :key="tech"><span class="tok-str">"{{ tech }}"</span>{{ index < codeCard.stack.length - 1 ? ', ' : '' }}</span>],
-  <span class="tok-prop">lokasi</span>: <span class="tok-str">"{{ codeCard.location }}"</span>,
-};</code></pre>
+          <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">public class</span> <span class="tok-var">ProblemSolver</span> {
+  <span class="tok-type">String</span> <span class="tok-prop">nama</span> = <span class="tok-str">"{{ codeCard.name }}"</span>;
+  <span class="tok-type">String</span> <span class="tok-prop">peran</span> =
+      <span class="tok-str">"Software engineer, AI Manager &amp; "</span> +
+      <span class="tok-str">"problem solver"</span>;
+  <span class="tok-type">String</span>[] <span class="tok-prop">stack</span> = {<template v-for="(tech, index) in codeCard.stack" :key="tech"><span class="tok-str">"{{ tech }}"</span>{{ index < codeCard.stack.length - 1 ? ',' : '' }}{{ index === 2 ? '\n                    ' : index < codeCard.stack.length - 1 ? ' ' : '' }}</template>};
+  <span class="tok-type">String</span> <span class="tok-prop">lokasi</span> = <span class="tok-str">"{{ codeCard.location }}"</span>;
+}</code></pre>
 
           <div class="code-card__footer" aria-hidden="true">
             <img
@@ -335,12 +336,12 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   color: #93c5fd;
 }
 
-.tok-str {
-  color: #86efac;
+.tok-type {
+  color: #7dd3fc;
 }
 
-.tok-bool {
-  color: #fca5a5;
+.tok-str {
+  color: #86efac;
 }
 
 .code-card__footer {
