@@ -1,5 +1,5 @@
 /* ============================================================
-   DESIGN SYSTEM — Portofolio & Resume
+   DESIGN SYSTEM - Portofolio & Resume
    ============================================================ */
 
 :root {
@@ -10,7 +10,7 @@
   --font-display: 'Plus Jakarta Sans', var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Warna — mode terang */
+  /* Warna: mode terang */
   --bg: #f6f7fb;
   --bg-soft: #eef1f8;
   --surface: #ffffff;

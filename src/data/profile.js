@@ -15,7 +15,7 @@ export const profile = {
   roles: ['Software Engineer', 'Problem Solver', 'AI Manager'],
 
   tagline:
-    'Saya merancang solusi teknologi yang cepat, rapi, dan berdampak — dari software engineering hingga pemanfaatan AI.',
+    'Saya merancang solusi teknologi yang cepat, rapi, dan berdampak, mulai dari software engineering hingga pemanfaatan AI.',
   bio: 'Web developer yang berfokus pada pembuatan website dan aplikasi web yang bersih, cepat, dan mudah digunakan. Terbiasa menangani proses dari riset, desain, pengembangan, hingga deployment.',
   bioSecondary:
     'Saya percaya website yang baik bukan hanya terlihat menarik, tetapi juga mudah diakses dan mampu membantu tujuan bisnis. Saya senang mengubah masalah yang rumit menjadi solusi yang sederhana dan terukur.',
@@ -182,7 +182,7 @@ export const profile = {
     {
       role: 'Freelance Web Developer',
       company: 'Remote / Mandiri', // GANTI
-      period: '2023 — Sekarang',
+      period: '2023 - Sekarang',
       location: 'Remote',
       description:
         'Membantu bisnis dan personal brand membangun website yang cepat, responsif, dan mudah dikelola.',
@@ -196,7 +196,7 @@ export const profile = {
     {
       role: 'Frontend Developer',
       company: 'PT Teknologi Contoh', // GANTI
-      period: '2021 — 2023',
+      period: '2021 - 2023',
       location: 'Jakarta, Indonesia',
       description:
         'Mengembangkan antarmuka aplikasi web internal dan memastikan pengalaman pengguna yang konsisten.',
@@ -210,7 +210,7 @@ export const profile = {
     {
       role: 'Web Developer Intern',
       company: 'Studio Kreatif Contoh', // GANTI
-      period: '2020 — 2021',
+      period: '2020 - 2021',
       location: 'Bandung, Indonesia',
       description:
         'Membantu pembuatan website untuk klien UMKM dan belajar praktik pengembangan web modern.',
@@ -227,7 +227,7 @@ export const profile = {
     {
       degree: 'S1 Teknik Informatika',
       school: 'Universitas Contoh', // GANTI
-      period: '2017 — 2021',
+      period: '2017 - 2021',
       location: 'Bandung, Indonesia',
       description: 'Fokus pada pengembangan web dan rekayasa perangkat lunak.',
       gpa: 'IPK 3.70 / 4.00', // GANTI

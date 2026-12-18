@@ -35,7 +35,7 @@ async function copyEmail() {
 }
 
 function sendMessage() {
-  const subject = encodeURIComponent(`Pesan dari ${form.name} — Website Portofolio`)
+  const subject = encodeURIComponent(`Pesan dari ${form.name} - Website Portofolio`)
   const body = encodeURIComponent(
     `Halo ${profile.name},\n\n${form.message}\n\nSalam,\n${form.name}\n${form.email}`,
   )

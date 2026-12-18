@@ -152,7 +152,7 @@ function downloadResume() {
             <div class="r-item__head">
               <h3 class="r-item__title">
                 {{ project.title }}
-                <span class="r-project__cat">— {{ project.category }}</span>
+                <span class="r-project__cat">- {{ project.category }}</span>
               </h3>
               <span class="r-item__period">{{ project.year }}</span>
             </div>

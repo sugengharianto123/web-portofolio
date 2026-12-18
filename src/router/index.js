@@ -34,7 +34,7 @@ const router = createRouter({
 
 router.afterEach((to) => {
   const page = to.meta?.title
-  document.title = page ? `${page} — ${profile.name}` : `${profile.name} — Portofolio & Resume`
+  document.title = page ? `${page} | ${profile.name}` : `${profile.name} | Portofolio & Resume`
 })
 
 export default router

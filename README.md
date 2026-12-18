@@ -8,13 +8,13 @@ Website portofolio dan resume pribadi berbasis **Vue 3 + Vite**. Punya halaman p
 
 ## Fitur
 
-- **Halaman Portofolio** — Hero dengan teks peran berganti, Tentang, Layanan, Keahlian, Proyek, Pengalaman & Pendidikan, serta Kontak.
-- **Halaman Resume** (`/resume`) — Layout A4, tombol **Unduh PDF** (print-friendly, dioptimalkan muat 1 halaman).
-- **Mode terang & gelap** — Otomatis mengikuti preferensi sistem, bisa diganti manual, dan tersimpan di browser.
-- **Responsif** — Tampilan desktop, tablet, dan HP (termasuk menu navigasi seluler).
-- **Formulir kontak tanpa backend** — Membuka aplikasi email pengunjung dengan pesan yang sudah terisi, plus tombol salin email.
-- **Animasi halus** — Efek muncul saat scroll, dan otomatis dikurangi bila pengunjung mengaktifkan *prefers-reduced-motion*.
-- **Siap deploy** — Sudah ada konfigurasi rewrite untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`).
+- **Halaman Portofolio**: Hero dengan teks peran berganti, Tentang, Layanan, Keahlian, Proyek, Pengalaman & Pendidikan, serta Kontak.
+- **Halaman Resume** (`/resume`): Layout A4, tombol **Unduh PDF** (print-friendly, dioptimalkan muat 1 halaman).
+- **Mode terang & gelap**: Otomatis mengikuti preferensi sistem, bisa diganti manual, dan tersimpan di browser.
+- **Responsif**: Tampilan desktop, tablet, dan HP (termasuk menu navigasi seluler).
+- **Formulir kontak tanpa backend**: Membuka aplikasi email pengunjung dengan pesan yang sudah terisi, plus tombol salin email.
+- **Animasi halus**: Efek muncul saat scroll, dan otomatis dikurangi bila pengunjung mengaktifkan *prefers-reduced-motion*.
+- **Siap deploy**: Sudah ada konfigurasi rewrite untuk Vercel (`vercel.json`) dan Netlify (`public/_redirects`).
 
 ## Teknologi
 
@@ -102,8 +102,8 @@ Buka **`src/data/profile.js`**, lalu ganti data berikut:
 | Statistik | `stats` (tampil di bagian Tentang) |
 | Layanan | `services` (ikon: `code`, `palette`, `server`) |
 | Keahlian | `skillGroups` (ikon: `layers`, `database`, `wrench`) dan `softSkills` |
-| Proyek | `projects` — judul, kategori, tahun, deskripsi, `tags`, `demo`, `repo`, `accent` (`indigo`, `emerald`, `amber`, `sky`) |
-| Pengalaman | `experiences` — role, perusahaan, periode, pencapaian, teknologi |
+| Proyek | `projects`: judul, kategori, tahun, deskripsi, `tags`, `demo`, `repo`, `accent` (`indigo`, `emerald`, `amber`, `sky`) |
+| Pengalaman | `experiences`: role, perusahaan, periode, pencapaian, teknologi |
 | Pendidikan | `education` |
 | Sertifikasi | `certifications` |
 | Bahasa | `languages` |
@@ -112,9 +112,9 @@ Jumlah item bebas ditambah/dikurangi; tampilan akan menyesuaikan otomatis.
 
 ### 2. Ganti nama di HTML & favicon
 
-- `index.html` — ganti `<title>`, `meta description`, dan tag Open Graph (`og:title`, `og:description`).
-- `public/favicon.svg` — ganti huruf/inisial atau desain ikonnya.
-- `public/avatar.jpg` — opsional, taruh foto profil di folder `public/`, lalu isi `avatar: '/avatar.jpg'` di `profile.js`. Selama kosong, website menampilkan avatar inisial.
+- `index.html`: ganti `<title>`, `meta description`, dan tag Open Graph (`og:title`, `og:description`).
+- `public/favicon.svg`: ganti huruf/inisial atau desain ikonnya.
+- `public/avatar.jpg`: opsional, taruh foto profil di folder `public/`, lalu isi `avatar: '/avatar.jpg'` di `profile.js`. Selama kosong, website menampilkan avatar inisial.
 
 ### 3. Ubah warna & font
 
