@@ -15,16 +15,15 @@ export const profile = {
   roles: ['Software Engineer', 'Problem Solver', 'AI Manager'],
 
   tagline:
-    'Saya merancang solusi teknologi yang cepat, rapi, dan berdampak, mulai dari software engineering hingga pemanfaatan AI.',
-  bio: 'Web developer yang berfokus pada pembuatan website dan aplikasi web yang bersih, cepat, dan mudah digunakan. Terbiasa menangani proses dari riset, desain, pengembangan, hingga deployment.',
-  bioSecondary:
-    'Saya percaya website yang baik bukan hanya terlihat menarik, tetapi juga mudah diakses dan mampu membantu tujuan bisnis. Saya senang mengubah masalah yang rumit menjadi solusi yang sederhana dan terukur.',
+    'I build fast, clean, and impactful tech solutions—from software engineering to automation and AI.',
+  bio: 'Information Systems graduate from Airlangga University (GPA 3.62), currently working as a Software Engineer Intern at PT Salam Pacific Indonesia Lines (SPIL). No full-time experience yet—focused on building web apps, automating workflows, and turning operational data into insight.',
+  bioSecondary: '',
 
   location: 'Jakarta, Indonesia', // GANTI
   email: 'halo@sugeng.dev', // GANTI
   phone: '+62 812-0000-0000', // GANTI
   website: 'sugeng.dev', // GANTI (tanpa https://)
-  availability: 'Tersedia untuk proyek freelance & kolaborasi',
+  availability: '',
 
   // Foto profil (opsional). Taruh file di folder public/, contoh: '/avatar.jpg'
   // Selama kosong, website akan menampilkan avatar inisial.
@@ -43,69 +42,183 @@ export const profile = {
     { label: 'Instagram', icon: 'instagram', url: 'https://instagram.com/username' }, // GANTI
   ],
 
-  // ---------- Statistik (tampil di bagian Tentang) ----------
-  stats: [
-    { value: '3+', label: 'Tahun pengalaman' },
-    { value: '24', label: 'Proyek selesai' },
-    { value: '12', label: 'Klien puas' },
+  // ---------- Ringkasan Kondisi Saat Ini (tampil di bagian Tentang) ----------
+  aboutJourney: [
+    { icon: 'graduation', label: 'IS Grad, Unair (Jun 2026)', state: 'done' },
+    { icon: 'briefcase', label: 'Interning at SPIL', state: 'active' },
   ],
 
-  // ---------- Layanan ----------
-  // Ikon: code, palette, server
+  stats: [
+    {
+      icon: 'graduation',
+      value: '3.62',
+      label: 'GPA · Information Systems',
+      detail: 'Airlangga University',
+    },
+    {
+      icon: 'briefcase',
+      badge: 'Active',
+      value: '4 Internships',
+      label: 'SPIL, Triutama, SIG & Unair',
+      detail: 'Software Engineer Intern at SPIL',
+    },
+  ],
+
+  // ---------- Fokus & Kemampuan (tampil di bagian Tentang) ----------
+  // Ikon: code, workflow, chart, palette, server, sparkles
   services: [
     {
       icon: 'code',
-      title: 'Web Development',
-      description:
-        'Website company profile, landing page, hingga aplikasi web custom dengan Vue.js dan stack modern.',
+      title: 'Web & Backend',
+      description: 'End-to-end web apps with Laravel, Go, MySQL, and Docker.',
     },
     {
-      icon: 'palette',
-      title: 'UI/UX Design',
-      description:
-        'Merancang antarmuka yang intuitif dan konsisten, dari wireframe hingga prototype interaktif di Figma.',
+      icon: 'workflow',
+      title: 'Automation & AI',
+      description: 'Workflow automation via Django & Selenium, plus Computer Vision research.',
     },
     {
-      icon: 'server',
-      title: 'Backend & API',
-      description:
-        'Pengembangan REST API, manajemen basis data, dan integrasi layanan pihak ketiga.',
+      icon: 'chart',
+      title: 'Data & Support',
+      description: 'Operational Power BI & Tableau dashboards and user support.',
     },
   ],
 
   // Poin keunggulan di bagian Tentang
   highlights: [
-    'Fokus pada performa, aksesibilitas, dan SEO',
-    'Kode yang bersih, modular, dan mudah dirawat',
-    'Komunikasi jelas dan tepat waktu',
+    'Shipped an end-to-end Laravel event platform at SPIL',
+    'Built Django/Selenium automations & Power BI operational dashboards',
+    'Certified BNSP Junior Web Programmer & Alibaba Cloud Associate',
   ],
 
-  // ---------- Keahlian ----------
+  // ---------- Skills & Tech Stack ----------
   // Ikon: layers, database, wrench
   skillGroups: [
     {
       icon: 'layers',
-      title: 'Frontend',
-      items: ['Vue.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3 / SCSS', 'Vite'],
+      title: 'Apps & Backend',
+      items: [
+        'Laravel',
+        'Vue.js',
+        'Android Native',
+        'Go',
+        'Python',
+        'Django',
+        'Java',
+        'Tailwind CSS',
+        'JavaScript',
+      ],
     },
     {
       icon: 'database',
-      title: 'Backend',
-      items: ['Node.js', 'Express.js', 'REST API', 'PostgreSQL', 'MySQL', 'Supabase'],
+      title: 'Data & Analytics',
+      items: ['MySQL', 'Oracle', 'Power BI', 'Tableau'],
     },
     {
       icon: 'wrench',
-      title: 'Tools & Design',
-      items: ['Git & GitHub', 'Figma', 'Tailwind CSS', 'Docker', 'Vercel & Netlify', 'VS Code'],
+      title: 'Infra & Tools',
+      items: ['Docker', 'Git & GitHub', 'Linux', 'Alibaba Cloud', 'Figma'],
     },
   ],
+  skillMeta: {
+    Laravel: {
+      logo: 'laravel',
+      color: '#ff2d20',
+      context: 'SPIL — End-to-end event platform (10+ modules & Queues)',
+    },
+    'Vue.js': {
+      logo: 'vue',
+      color: '#41b883',
+      context: 'Frontend interfaces & this portfolio site',
+    },
+    Go: {
+      logo: 'go',
+      color: '#00add8',
+      context: 'Backend services & university engineering projects',
+    },
+    Python: {
+      logo: 'python',
+      color: '#3776ab',
+      context: 'Automation scripts, data prep & Deepfake ViT thesis',
+    },
+    Django: {
+      logo: 'django',
+      color: '#44b78b',
+      context: 'PT Triutama — End-to-end automation & data processing',
+    },
+    Java: {
+      logo: 'java',
+      color: '#ea2d2e',
+      context: 'Object-oriented backend & academic systems',
+    },
+    'Tailwind CSS': {
+      logo: 'tailwind',
+      color: '#06b6d4',
+      context: 'SPIL — Responsive UI for event & admin dashboards',
+    },
+    JavaScript: {
+      logo: 'javascript',
+      color: '#eab308',
+      context: 'Interactive web workflows & client-side logic',
+    },
+    MySQL: {
+      logo: 'mysql',
+      color: '#00758f',
+      context: 'Primary relational DB across SPIL & web projects',
+    },
+    Oracle: {
+      logo: 'oracle',
+      color: '#f80000',
+      context: 'Enterprise relational database & operational queries',
+    },
+    'Power BI': {
+      logo: 'powerbi',
+      color: '#e6a100',
+      context: 'Semen Indonesia — Raw material & fuel inventory dashboard',
+    },
+    Tableau: {
+      logo: 'tableau',
+      color: '#e97627',
+      context: 'Interactive analytics & sports data visualization',
+    },
+    'Android Native': {
+      logo: 'android',
+      color: '#3ddc84',
+      context: 'Native Android mobile apps using Java & Android SDK',
+    },
+    Docker: {
+      logo: 'docker',
+      color: '#2496ed',
+      context: 'SPIL — Containerized Laravel Sail dev environment',
+    },
+    'Git & GitHub': {
+      logo: 'git',
+      color: '#f05032',
+      context: 'Team branching, code reviews & collaborative shipping',
+    },
+    Linux: {
+      logo: 'linux',
+      color: '#f59e0b',
+      context: 'Cisco Linux Essentials — Shell, permissions & sysadmin',
+    },
+    'Alibaba Cloud': {
+      logo: 'alibaba',
+      color: '#ff6a00',
+      context: 'ACA Cloud Computing Certified & Komdigi DTS',
+    },
+    Figma: {
+      logo: 'figma',
+      color: '#f24e1e',
+      context: 'Digital wallet UI/UX & responsive prototyping',
+    },
+  },
   softSkills: [
     'Problem Solving',
-    'Komunikasi',
-    'Manajemen Waktu',
-    'Kolaborasi Tim',
-    'Detail-oriented',
-    'Cepat Belajar',
+    'Analytical Thinking',
+    'Cross-Team Collaboration',
+    'Operational Support',
+    'Fast Learner',
+    'Detail-Oriented',
   ],
 
   // ---------- Proyek ----------

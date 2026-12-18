@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { FileText, Menu, X } from '@lucide/vue'
 import ThemeToggle from './ThemeToggle.vue'
+import BrandMark from './BrandMark.vue'
 import { profile } from '../data/profile'
 
 const links = [
@@ -99,7 +100,7 @@ watch(
   <header class="navbar no-print" :class="{ 'is-scrolled': scrolled }">
     <div class="container navbar__inner">
       <RouterLink to="/" class="brand" aria-label="Back to home" @click="menuOpen = false">
-        <span class="brand__mark" aria-hidden="true">{{ profile.initials }}</span>
+        <BrandMark :size="36" />
         <span class="brand__name">{{ profile.name }}<span class="brand__dot">.</span></span>
       </RouterLink>
 
@@ -213,20 +214,6 @@ watch(
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text);
-}
-
-.brand__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 800;
-  background: var(--gradient);
-  box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.75);
 }
 
 .brand__dot {

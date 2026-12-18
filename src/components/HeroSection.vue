@@ -1,15 +1,54 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, FileText, Sparkles } from '@lucide/vue'
+import { ArrowRight, FileText, Orbit, Sparkles } from '@lucide/vue'
 import SocialLinks from './SocialLinks.vue'
+import { useCosmos } from '../composables/useCosmos'
 import { profile } from '../data/profile'
 import { assetUrl } from '../utils/asset'
+
+const { triggerWarp } = useCosmos()
 
 const roles = profile.roles?.length ? profile.roles : [profile.role]
 const roleIndex = ref(0)
 const currentRole = computed(() => roles[roleIndex.value])
+const roleArticle = computed(() => (/^[aeiou]/i.test(currentRole.value) ? 'An' : 'A'))
 let roleTimer = null
+
+const tilt = ref({ x: 0, y: -1.2 })
+const magPrimary = ref({ x: 0, y: 0 })
+const magSecondary = ref({ x: 0, y: 0 })
+
+function onVisualMove(e) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const rect = e.currentTarget.getBoundingClientRect()
+  const px = (e.clientX - rect.left) / rect.width - 0.5
+  const py = (e.clientY - rect.top) / rect.height - 0.5
+  tilt.value = {
+    x: Number((-py * 10).toFixed(2)),
+    y: Number((px * 11).toFixed(2)),
+  }
+}
+
+function resetVisualTilt() {
+  tilt.value = { x: 0, y: -1.2 }
+}
+
+function onMagnet(e, targetRef) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const rect = e.currentTarget.getBoundingClientRect()
+  const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24
+  const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28
+  targetRef.value = { x: Number(dx.toFixed(1)), y: Number(dy.toFixed(1)) }
+}
+
+function resetMagnet(targetRef) {
+  targetRef.value = { x: 0, y: 0 }
+}
+
+function jumpToProjects() {
+  triggerWarp(700)
+}
 
 // Isi kartu kode di bagian hero
 const codeCard = {
@@ -17,12 +56,6 @@ const codeCard = {
   stack: ['Vue', 'Laravel', 'Oracle', 'Java', 'Go'],
   location: 'Surabaya, Indonesia',
 }
-const codeCardInitials = codeCard.name
-  .split(/\s+/)
-  .slice(0, 2)
-  .map((word) => word[0])
-  .join('')
-  .toUpperCase()
 
 onMounted(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -39,18 +72,18 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   <section id="home" class="hero">
     <div class="container hero__inner">
       <div class="hero__content">
-        <div class="hero__badge" v-reveal>
-          <span class="status-dot" aria-hidden="true"></span>
-          {{ profile.availability }}
-        </div>
+        <p class="hero__telemetry" v-reveal="20">
+          <Orbit :size="14" aria-hidden="true" />
+          <span>SECTOR 01 // SURABAYA, ID</span>
+        </p>
 
         <h1 v-reveal="60">
-          Halo, saya <span class="gradient-text">{{ profile.name }}</span
+          Hi, I'm <span class="gradient-text">{{ profile.name }}</span
           >.
         </h1>
 
         <p class="hero__role" v-reveal="120">
-          <span class="hero__role-label">Seorang</span>
+          <span class="hero__role-label">{{ roleArticle }}</span>
           <Transition name="role" mode="out-in">
             <strong :key="currentRole" class="hero__role-text gradient-text">
               {{ currentRole }}
@@ -62,31 +95,94 @@ onBeforeUnmount(() => clearInterval(roleTimer))
         <p class="hero__tagline" v-reveal="180">{{ profile.tagline }}</p>
 
         <div class="hero__actions" v-reveal="240">
-          <a href="#projects" class="btn btn--primary">
-            Lihat Proyek
+          <a
+            href="#projects"
+            class="btn btn--primary btn--magnetic"
+            :style="{ transform: `translate(${magPrimary.x}px, ${magPrimary.y}px)` }"
+            @mousemove="onMagnet($event, magPrimary)"
+            @mouseleave="resetMagnet(magPrimary)"
+            @click="jumpToProjects"
+          >
+            View Projects
             <ArrowRight :size="18" aria-hidden="true" />
           </a>
-          <RouterLink to="/resume" class="btn btn--ghost">
+          <RouterLink
+            to="/resume"
+            class="btn btn--ghost btn--magnetic"
+            :style="{ transform: `translate(${magSecondary.x}px, ${magSecondary.y}px)` }"
+            @mousemove="onMagnet($event, magSecondary)"
+            @mouseleave="resetMagnet(magSecondary)"
+          >
             <FileText :size="18" aria-hidden="true" />
-            Lihat Resume
+            View Resume
           </RouterLink>
         </div>
 
         <div class="hero__social" v-reveal="300">
-          <span>Temukan saya di</span>
+          <span>Find me on</span>
           <SocialLinks />
         </div>
+
+        <p class="hero__hint" v-reveal="340">
+          <span class="hero__hint-dot" aria-hidden="true"></span>
+          Click empty space for shockwave
+        </p>
       </div>
 
-      <div class="hero__visual" v-reveal="180">
+      <div
+        class="hero__visual"
+        v-reveal="180"
+        @mousemove="onVisualMove"
+        @mouseleave="resetVisualTilt"
+      >
         <div class="hero__glow" aria-hidden="true"></div>
 
-        <div class="code-card">
+        <!-- Astronomical Eclipse Dial & Satellites -->
+        <svg class="eclipse-dial" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <circle
+            cx="200"
+            cy="200"
+            r="176"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-dasharray="2 10"
+            opacity="0.45"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="152"
+            stroke="url(#eclipse-grad)"
+            stroke-width="2"
+            stroke-dasharray="140 80 40 90"
+            opacity="0.7"
+          />
+          <defs>
+            <linearGradient id="eclipse-grad" x1="40" y1="40" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="hero__orbit hero__orbit--outer" aria-hidden="true">
+          <span class="hero__moon hero__moon--cyan"></span>
+        </div>
+        <div class="hero__orbit hero__orbit--inner" aria-hidden="true">
+          <span class="hero__moon hero__moon--amber"></span>
+        </div>
+
+        <div
+          class="code-card"
+          :style="{ transform: `perspective(950px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }"
+        >
           <div class="code-card__bar" aria-hidden="true">
             <span class="code-dot code-dot--red"></span>
             <span class="code-dot code-dot--yellow"></span>
             <span class="code-dot code-dot--green"></span>
             <span class="code-card__file">ProblemSolver.java</span>
+            <span class="code-card__hud">ORBIT-01</span>
           </div>
 
           <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">public class</span> <span class="tok-var">ProblemSolver</span> {
@@ -102,10 +198,18 @@ onBeforeUnmount(() => clearInterval(roleTimer))
             <img
               v-if="profile.avatar"
               :src="assetUrl(profile.avatar)"
-              :alt="`Foto ${codeCard.name}`"
+              :alt="`Photo of ${codeCard.name}`"
               class="code-card__avatar code-card__avatar--img"
             />
-            <span v-else class="code-card__avatar">{{ codeCardInitials }}</span>
+            <span v-else class="code-card__avatar">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="15" r="6.4" fill="currentColor" />
+                <path
+                  d="M6.4 40c.6-9.6 6-15.6 13.6-15.6S32.9 30.4 33.6 40Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
             <div>
               <strong>{{ codeCard.name }}</strong>
               <small>{{ codeCard.location }}</small>
@@ -119,11 +223,11 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
         <div class="float-card float-card--top" aria-hidden="true">
           <Sparkles :size="15" />
-          Clean &amp; fast
+          Zero-gravity clean code
         </div>
         <div class="float-card float-card--bottom" aria-hidden="true">
-          <span class="float-card__code">&lt;/&gt;</span>
-          Software Enthusiast
+          <span class="float-card__code">✦</span>
+          Cosmic Problem Solver
         </div>
       </div>
     </div>
@@ -139,25 +243,25 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 }
 
 .hero__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-.hero__badge {
+.hero__telemetry {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1.35rem;
-  padding: 0.42rem 0.9rem 0.42rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  font-size: 0.82rem;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  color: var(--text-soft);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
 }
 
 .status-dot {
@@ -237,6 +341,32 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   color: var(--muted);
 }
 
+.btn--magnetic {
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.hero__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--muted);
+  opacity: 0.82;
+}
+
+.hero__hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+}
+
 /* ---------- Visual kanan ---------- */
 .hero__visual {
   position: relative;
@@ -255,6 +385,81 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   background: var(--gradient);
   opacity: 0.25;
   filter: blur(48px);
+}
+
+.eclipse-dial {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 92%;
+  max-width: 440px;
+  height: auto;
+  color: var(--accent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: hero-spin 64s linear infinite reverse;
+}
+
+.code-card__hud {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-strong);
+}
+
+.hero__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);
+  pointer-events: none;
+}
+
+.hero__orbit--outer {
+  width: 94%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  animation: hero-spin 36s linear infinite;
+}
+
+.hero__orbit--inner {
+  width: 80%;
+  max-width: 390px;
+  aspect-ratio: 1;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent-2) 22%, transparent);
+  transform: translate(-50%, -50%);
+  animation: hero-spin 22s linear infinite reverse;
+}
+
+.hero__moon {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.hero__moon--cyan {
+  background: #22d3ee;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+}
+
+.hero__moon--amber {
+  width: 8px;
+  height: 8px;
+  top: auto;
+  bottom: -4px;
+  background: #a78bfa;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
 }
 
 .code-card {
@@ -419,18 +624,29 @@ html[data-theme='dark'] .code-card {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--gradient);
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 13px;
   color: #fff;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 800;
+  background:
+    radial-gradient(110% 110% at 18% 0%, rgba(255, 255, 255, 0.38), transparent 52%),
+    linear-gradient(140deg, #4f46e5 0%, #7c3aed 48%, #06b6d4 100%);
+  box-shadow:
+    0 8px 18px -8px rgba(79, 70, 229, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.code-card__avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .code-card__avatar--img {
   object-fit: cover;
+  color: transparent;
   background: var(--code-avatar-bg);
 }
 
@@ -529,6 +745,19 @@ html[data-theme='dark'] .code-card {
 .role-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+@keyframes hero-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__orbit--outer,
+  .hero__orbit--inner {
+    animation: none;
+  }
 }
 
 @media (max-width: 960px) {

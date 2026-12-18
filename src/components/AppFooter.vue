@@ -1,6 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import SocialLinks from './SocialLinks.vue'
+import BrandMark from './BrandMark.vue'
 import { profile } from '../data/profile'
 
 const year = new Date().getFullYear()
@@ -10,11 +11,12 @@ const footerTagline =
 
 <template>
   <footer class="footer no-print">
-    <div class="container">
+    <div class="footer__horizon" aria-hidden="true"></div>
+    <div class="container footer__container">
       <div class="footer__inner">
         <div class="footer__brand">
           <RouterLink to="/" class="footer__logo">
-            <span class="footer__mark" aria-hidden="true">{{ profile.initials }}</span>
+            <BrandMark :size="30" />
             <span>{{ profile.name }}<b>.</b></span>
           </RouterLink>
           <p class="footer__tagline">{{ footerTagline }}</p>
@@ -36,9 +38,35 @@ const footerTagline =
 
 <style scoped>
 .footer {
-  padding: 3rem 0 1.75rem;
-  border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 3.5rem 0 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.footer__horizon {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(920px, 120vw);
+  height: 160px;
+  border-radius: 50%;
+  transform: translate(-50%, -65%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+    transparent 70%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.footer__container {
+  position: relative;
+  z-index: 1;
 }
 
 .footer__inner {
@@ -61,19 +89,6 @@ const footerTagline =
 
 .footer__logo b {
   color: var(--accent);
-}
-
-.footer__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 800;
-  background: var(--gradient);
 }
 
 .footer__tagline {

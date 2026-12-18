@@ -1,8 +1,12 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { Check, Copy, Mail, MapPin, Phone, Send } from '@lucide/vue'
+import { computed, reactive, ref } from 'vue'
+import { Check, Copy, Mail, MapPin, Phone, Radio, Send } from '@lucide/vue'
+import SectionHeading from './SectionHeading.vue'
 import SocialLinks from './SocialLinks.vue'
+import { useCosmos } from '../composables/useCosmos'
 import { profile } from '../data/profile'
+
+const { triggerShockwave, triggerWarp } = useCosmos()
 
 const form = reactive({ name: '', email: '', message: '' })
 const copied = ref(false)
@@ -10,7 +14,29 @@ const sent = ref(false)
 let copyTimer = null
 let sentTimer = null
 
-async function copyEmail() {
+const signalStrength = computed(() => {
+  let score = 0
+  if (form.name.length >= 2) score += 33
+  if (form.email.includes('@')) score += 33
+  if (form.message.length >= 6) score += 34
+  return score
+})
+
+const signalLabel = computed(() => {
+  if (sent.value) return 'TRANSMITTING // WARP BEAM ACTIVE'
+  if (signalStrength.value >= 100) return 'SIGNAL LOCKED // READY TO TRANSMIT'
+  if (signalStrength.value > 0) return `CHARGING CARRIER // ${signalStrength.value}%`
+  return 'BEACON STANDBY // AWAITING INPUT'
+})
+
+const pulseDuration = computed(() => {
+  if (sent.value) return '0.9s'
+  if (signalStrength.value >= 100) return '1.4s'
+  if (signalStrength.value > 0) return '2.1s'
+  return '3.4s'
+})
+
+async function copyEmail(e) {
   try {
     await navigator.clipboard.writeText(profile.email)
   } catch {
@@ -24,20 +50,27 @@ async function copyEmail() {
     try {
       document.execCommand('copy')
     } catch {
-      /* diabaikan */
+      /* ignored */
     }
     textarea.remove()
   }
 
+  if (e?.clientX) triggerShockwave(e.clientX, e.clientY, '#22d3ee')
   copied.value = true
   clearTimeout(copyTimer)
   copyTimer = setTimeout(() => (copied.value = false), 2000)
 }
 
-function sendMessage() {
-  const subject = encodeURIComponent(`Pesan dari ${form.name} - Website Portofolio`)
+function sendMessage(e) {
+  triggerWarp(850)
+  const rect = e?.currentTarget?.getBoundingClientRect?.()
+  if (rect) {
+    triggerShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#a78bfa')
+  }
+
+  const subject = encodeURIComponent(`Transmission from ${form.name} - Portfolio`)
   const body = encodeURIComponent(
-    `Halo ${profile.name},\n\n${form.message}\n\nSalam,\n${form.name}\n${form.email}`,
+    `Hi ${profile.name},\n\n${form.message}\n\nBest,\n${form.name}\n${form.email}`,
   )
 
   window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
@@ -51,130 +84,141 @@ function sendMessage() {
 <template>
   <section id="contact" class="section contact">
     <div class="container">
-      <div class="contact-card" v-reveal>
-        <div class="contact-info">
-          <span class="eyebrow contact-info__eyebrow">Kontak</span>
-          <h2>Punya ide atau proyek? Mari bicarakan.</h2>
-          <p class="contact-info__lead">
-            Saya terbuka untuk peluang freelance, kerja sama jangka panjang, atau sekadar
-            berdiskusi tentang web dan desain. Biasanya saya membalas dalam 1&times;24 jam.
-          </p>
+      <div class="beacon-grid" v-reveal>
+        <!-- Left: Pulsar Dish & Coordinates -->
+        <div class="beacon-info">
+          <div class="radar" :style="{ '--pulse-dur': pulseDuration }" aria-hidden="true">
+            <span class="radar__wave radar__wave--1"></span>
+            <span class="radar__wave radar__wave--2"></span>
+            <span class="radar__wave radar__wave--3"></span>
+            <span class="radar__core">
+              <Radio :size="24" />
+            </span>
+          </div>
 
-          <ul class="contact-list">
-            <li class="contact-item">
-              <span class="contact-item__icon">
-                <Mail :size="18" aria-hidden="true" />
+          <SectionHeading
+            eyebrow="Signal Beacon"
+            title="Transmit across space."
+            description="Open for collaborations, roles, or tech conversations—expect a reply within 24 hours."
+          />
+
+          <ul class="coord-list">
+            <li class="coord-item">
+              <span class="coord-item__orb">
+                <Mail :size="16" aria-hidden="true" />
               </span>
-              <div class="contact-item__text">
-                <span class="contact-item__label">Email</span>
-                <a :href="`mailto:${profile.email}`" class="contact-item__value">
-                  {{ profile.email }}
-                </a>
+              <div class="coord-item__text">
+                <small>FREQUENCY // EMAIL</small>
+                <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
               </div>
               <button
                 type="button"
-                class="contact-copy"
-                :aria-label="copied ? 'Email berhasil disalin' : 'Salin alamat email'"
-                @click="copyEmail"
+                class="coord-copy"
+                :aria-label="copied ? 'Email copied' : 'Copy email address'"
+                @click="copyEmail($event)"
               >
-                <Transition name="pop" mode="out-in">
-                  <Check v-if="copied" key="check" :size="15" aria-hidden="true" />
-                  <Copy v-else key="copy" :size="15" aria-hidden="true" />
-                </Transition>
-                <span>{{ copied ? 'Tersalin' : 'Salin' }}</span>
+                <Check v-if="copied" :size="14" aria-hidden="true" />
+                <Copy v-else :size="14" aria-hidden="true" />
+                <span>{{ copied ? 'Copied' : 'Copy' }}</span>
               </button>
             </li>
 
-            <li class="contact-item">
-              <span class="contact-item__icon">
-                <Phone :size="18" aria-hidden="true" />
+            <li class="coord-item">
+              <span class="coord-item__orb">
+                <Phone :size="16" aria-hidden="true" />
               </span>
-              <div class="contact-item__text">
-                <span class="contact-item__label">Telepon / WhatsApp</span>
-                <a
-                  :href="`tel:${profile.phone.replace(/\s+/g, '')}`"
-                  class="contact-item__value"
-                >
-                  {{ profile.phone }}
-                </a>
+              <div class="coord-item__text">
+                <small>COMMS // WHATSAPP</small>
+                <a :href="`tel:${profile.phone.replace(/\s+/g, '')}`">{{ profile.phone }}</a>
               </div>
             </li>
 
-            <li class="contact-item">
-              <span class="contact-item__icon">
-                <MapPin :size="18" aria-hidden="true" />
+            <li class="coord-item">
+              <span class="coord-item__orb">
+                <MapPin :size="16" aria-hidden="true" />
               </span>
-              <div class="contact-item__text">
-                <span class="contact-item__label">Lokasi</span>
-                <span class="contact-item__value">{{ profile.location }}</span>
+              <div class="coord-item__text">
+                <small>SECTOR // BASE</small>
+                <span>{{ profile.location }}</span>
               </div>
             </li>
           </ul>
 
-          <div class="contact-info__social">
-            <span>Ikuti saya</span>
-            <SocialLinks inverted />
+          <div class="beacon-social">
+            <span>Channels</span>
+            <SocialLinks />
           </div>
         </div>
 
-        <form class="contact-form" @submit.prevent="sendMessage">
-          <h3>Kirim Pesan</h3>
-          <p class="contact-form__desc">
-            Isi formulir di bawah, nanti aplikasi email Anda akan terbuka dengan pesan yang
-            sudah terisi otomatis.
-          </p>
+        <!-- Right: Translucent Subspace Transmitter Console -->
+        <form class="transmitter" @submit.prevent="sendMessage($event)">
+          <div class="transmitter__telemetry">
+            <span class="telemetry-status">
+              <span
+                class="telemetry-dot"
+                :class="{ 'telemetry-dot--locked': signalStrength >= 100 || sent }"
+                aria-hidden="true"
+              ></span>
+              {{ signalLabel }}
+            </span>
+            <div class="signal-meter" aria-hidden="true">
+              <span
+                class="signal-meter__fill"
+                :style="{ width: `${signalStrength}%` }"
+              ></span>
+            </div>
+          </div>
 
           <div class="form-field">
-            <label for="contact-name">Nama</label>
+            <label for="contact-name">Callsign / Name</label>
             <input
               id="contact-name"
               v-model.trim="form.name"
               type="text"
               name="name"
-              placeholder="Nama Anda"
+              placeholder="Your name"
               autocomplete="name"
               required
             />
           </div>
 
           <div class="form-field">
-            <label for="contact-email">Email</label>
+            <label for="contact-email">Return Frequency / Email</label>
             <input
               id="contact-email"
               v-model.trim="form.email"
               type="email"
               name="email"
-              placeholder="nama@email.com"
+              placeholder="you@domain.com"
               autocomplete="email"
               required
             />
           </div>
 
           <div class="form-field">
-            <label for="contact-message">Pesan</label>
+            <label for="contact-message">Transmission Payload</label>
             <textarea
               id="contact-message"
               v-model.trim="form.message"
               name="message"
               rows="4"
-              placeholder="Ceritakan singkat tentang proyek atau ide Anda..."
+              placeholder="Tell me about your idea, role, or project..."
               required
             ></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--block">
+          <button type="submit" class="btn btn--primary btn--transmit">
             <Send :size="17" aria-hidden="true" />
-            {{ sent ? 'Membuka aplikasi email…' : 'Kirim Pesan' }}
+            {{ sent ? 'Launching Email Client…' : 'Transmit Signal' }}
           </button>
 
-          <p class="contact-form__note" role="status">
+          <p class="transmitter__note" role="status">
             <template v-if="sent">
-              Jika aplikasi email tidak terbuka, kirim langsung ke
-              <a :href="`mailto:${profile.email}`">{{ profile.email }}</a
-              >.
+              If your email app didn't open, beam directly to
+              <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>.
             </template>
             <template v-else>
-              Formulir ini tidak menyimpan data; pesan dikirim lewat aplikasi email Anda.
+              Opens your default email client directly with your message pre-filled.
             </template>
           </p>
         </form>
@@ -184,193 +228,227 @@ function sendMessage() {
 </template>
 
 <style scoped>
-.contact-card {
+.beacon-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
+  align-items: start;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
 }
 
-/* ---------- Panel informasi (gradient) ---------- */
-.contact-info {
+/* ---------- Radar Dish & Coordinates ---------- */
+.radar {
   position: relative;
-  overflow: hidden;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  color: #fff;
-  background: linear-gradient(140deg, #4338ca 0%, #6d28d9 48%, #0e7490 100%);
-}
-
-.contact-info::before {
-  content: '';
-  position: absolute;
-  top: -90px;
-  right: -90px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 65%);
-  pointer-events: none;
-}
-
-.contact-info::after {
-  content: '';
-  position: absolute;
-  bottom: -110px;
-  left: -60px;
-  width: 240px;
-  height: 240px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.contact-info > * {
-  position: relative;
-  z-index: 1;
-}
-
-.contact-info__eyebrow {
-  color: #e0e7ff;
-}
-
-.contact-info__eyebrow::before {
-  background: #fff;
-  opacity: 0.85;
-}
-
-.contact-info h2 {
-  margin-bottom: 0.9rem;
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  text-wrap: balance;
-  color: #fff;
-}
-
-.contact-info__lead {
-  margin-bottom: 1.6rem;
-  font-size: 0.96rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.contact-list {
-  display: grid;
-  gap: 0.7rem;
-  margin-bottom: 1.7rem;
-}
-
-.contact-item {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 1.25rem;
 }
 
-.contact-item__icon {
+.radar__core {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), var(--accent-soft));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent-strong);
+  box-shadow: 0 0 28px -6px var(--accent);
+}
+
+.radar__wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: radar-ping var(--pulse-dur, 3.2s) ease-out infinite;
+}
+
+.radar__wave--2 {
+  animation-delay: calc(var(--pulse-dur, 3.2s) * -0.33);
+}
+
+.radar__wave--3 {
+  animation-delay: calc(var(--pulse-dur, 3.2s) * -0.66);
+}
+
+.beacon-info :deep(.section-heading) {
+  margin-bottom: 1.75rem;
+}
+
+.coord-list {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.85rem;
+}
+
+.coord-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.coord-item__orb {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--accent-strong);
 }
 
-.contact-item__text {
+.coord-item__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.contact-item__label {
+.coord-item__text small {
+  font-family: var(--font-mono);
   font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.coord-item__text a,
+.coord-item__text span {
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.contact-item__value {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-  overflow-wrap: anywhere;
-  transition: opacity 0.2s ease;
+.coord-item__text a:hover {
+  color: var(--accent-strong);
 }
 
-a.contact-item__value:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.contact-copy {
+.coord-copy {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  flex-shrink: 0;
+  gap: 0.35rem;
   margin-left: auto;
-  padding: 0.35rem 0.62rem;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 0.32rem 0.72rem;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #fff;
-  transition: background-color 0.2s ease;
+  color: var(--text-soft);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.contact-copy:hover {
-  background: rgba(255, 255, 255, 0.24);
+.coord-copy:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--accent-strong);
 }
 
-.contact-info__social {
+.beacon-social {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem;
 }
 
-.contact-info__social > span {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.74);
-}
-
-/* ---------- Formulir ---------- */
-.contact-form {
-  padding: clamp(1.75rem, 4vw, 2.75rem);
-  background: var(--surface);
-}
-
-.contact-form h3 {
-  margin-bottom: 0.4rem;
-  font-size: 1.3rem;
-}
-
-.contact-form__desc {
-  margin-bottom: 1.4rem;
-  font-size: 0.9rem;
+.beacon-social > span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
+}
+
+/* ---------- Subspace Transmitter Console ---------- */
+.transmitter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  padding: clamp(1.35rem, 3.2vw, 2.2rem);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 62%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 100%
+  );
+  backdrop-filter: blur(12px);
+}
+
+.transmitter__telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.telemetry-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+}
+
+.telemetry-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.telemetry-dot--locked {
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+}
+
+.signal-meter {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--border-strong) 55%, transparent);
+}
+
+.signal-meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--gradient);
+  transition: width 0.28s ease;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
+  gap: 0.38rem;
 }
 
 .form-field label {
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-soft);
 }
@@ -378,23 +456,22 @@ a.contact-item__value:hover {
 .form-field input,
 .form-field textarea {
   width: 100%;
-  padding: 0.78rem 0.95rem;
+  padding: 0.75rem 0.95rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--text);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  color: var(--text);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
 }
 
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
+.form-field textarea {
+  resize: vertical;
+  min-height: 108px;
 }
 
 .form-field input:focus,
@@ -405,46 +482,44 @@ a.contact-item__value:hover {
   box-shadow: var(--ring);
 }
 
-.form-field textarea {
-  min-height: 118px;
-  resize: vertical;
+.btn--transmit {
+  width: 100%;
+  margin-top: 0.25rem;
 }
 
-.contact-form .btn {
-  margin-top: 0.3rem;
-}
-
-.contact-form__note {
-  margin: 0.85rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  text-align: center;
+.transmitter__note {
+  margin: 0;
+  font-size: 0.8rem;
   color: var(--muted);
+  text-align: center;
 }
 
-.contact-form__note a {
-  font-weight: 600;
+.transmitter__note a {
   color: var(--accent-strong);
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.pop-enter-active,
-.pop-leave-active {
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
 }
 
-.pop-enter-from,
-.pop-leave-to {
-  opacity: 0;
-  transform: scale(0.6);
-}
-
-@media (max-width: 900px) {
-  .contact-card {
+@media (max-width: 880px) {
+  .beacon-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar__wave {
+    animation: none;
   }
 }
 </style>
