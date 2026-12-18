@@ -257,18 +257,69 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 }
 
 .code-card {
+  --code-bg: #ffffff;
+  --code-bar-bg: #f1f5f9;
+  --code-border: #e2e8f0;
+  --code-divider: #e2e8f0;
+  --code-text: #334155;
+  --code-file-bg: #e2e8f0;
+  --code-file-text: #64748b;
+  --code-footer-bg: #f8fafc;
+  --code-name: #0f172a;
+  --code-muted: #64748b;
+  --code-key: #7c3aed;
+  --code-var: #0369a1;
+  --code-type: #0284c7;
+  --code-prop: #1d4ed8;
+  --code-str: #15803d;
+  --code-avatar-bg: #e2e8f0;
+  --code-status-bg: rgba(16, 185, 129, 0.1);
+  --code-status-border: rgba(16, 185, 129, 0.28);
+  --code-status-text: #047857;
+  --code-shadow:
+    0 30px 70px -32px rgba(15, 23, 42, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.03);
+
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  border: 1px solid var(--code-border);
   border-radius: 20px;
-  color: #e2e8f0;
-  background: #0b1222;
-  box-shadow:
+  color: var(--code-text);
+  background: var(--code-bg);
+  box-shadow: var(--code-shadow);
+  transform: rotate(-1.2deg);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+html[data-theme='dark'] .code-card {
+  --code-bg: #0b1222;
+  --code-bar-bg: rgba(15, 23, 42, 0.85);
+  --code-border: rgba(148, 163, 184, 0.22);
+  --code-divider: rgba(148, 163, 184, 0.14);
+  --code-text: #cbd5e1;
+  --code-file-bg: rgba(148, 163, 184, 0.12);
+  --code-file-text: #94a3b8;
+  --code-footer-bg: rgba(15, 23, 42, 0.55);
+  --code-name: #f1f5f9;
+  --code-muted: #94a3b8;
+  --code-key: #c084fc;
+  --code-var: #7dd3fc;
+  --code-type: #7dd3fc;
+  --code-prop: #93c5fd;
+  --code-str: #86efac;
+  --code-avatar-bg: #1e293b;
+  --code-status-bg: rgba(16, 185, 129, 0.12);
+  --code-status-border: rgba(16, 185, 129, 0.3);
+  --code-status-text: #6ee7b7;
+  --code-shadow:
     0 36px 80px -32px rgba(15, 23, 42, 0.6),
     0 0 0 1px rgba(15, 23, 42, 0.04);
-  transform: rotate(-1.2deg);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .code-card:hover {
@@ -280,8 +331,9 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   align-items: center;
   gap: 0.45rem;
   padding: 0.85rem 1.1rem;
-  background: rgba(15, 23, 42, 0.85);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--code-bar-bg);
+  border-bottom: 1px solid var(--code-divider);
+  transition: background-color 0.3s ease;
 }
 
 .code-dot {
@@ -306,10 +358,13 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   margin-left: 0.65rem;
   padding: 0.16rem 0.55rem;
   border-radius: 6px;
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--code-file-bg);
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #94a3b8;
+  color: var(--code-file-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .code-card__body {
@@ -319,8 +374,9 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   font-family: var(--font-mono);
   font-size: clamp(0.68rem, 0.85vw, 0.76rem);
   line-height: 1.85;
-  color: #cbd5e1;
+  color: var(--code-text);
   tab-size: 2;
+  transition: color 0.3s ease;
 }
 
 .code-card__body code {
@@ -328,23 +384,23 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 }
 
 .tok-key {
-  color: #c084fc;
+  color: var(--code-key);
 }
 
 .tok-var {
-  color: #7dd3fc;
+  color: var(--code-var);
 }
 
 .tok-prop {
-  color: #93c5fd;
+  color: var(--code-prop);
 }
 
 .tok-type {
-  color: #7dd3fc;
+  color: var(--code-type);
 }
 
 .tok-str {
-  color: #86efac;
+  color: var(--code-str);
 }
 
 .code-card__footer {
@@ -352,8 +408,9 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.5rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.12);
-  background: rgba(15, 23, 42, 0.55);
+  border-top: 1px solid var(--code-divider);
+  background: var(--code-footer-bg);
+  transition: background-color 0.3s ease;
 }
 
 .code-card__avatar {
@@ -373,20 +430,22 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
 .code-card__avatar--img {
   object-fit: cover;
-  background: #1e293b;
+  background: var(--code-avatar-bg);
 }
 
 .code-card__footer strong {
   display: block;
   font-size: 0.88rem;
   line-height: 1.3;
-  color: #f1f5f9;
+  color: var(--code-name);
+  transition: color 0.3s ease;
 }
 
 .code-card__footer small {
   display: block;
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--code-muted);
+  transition: color 0.3s ease;
 }
 
 .code-card__status {
@@ -395,13 +454,17 @@ onBeforeUnmount(() => clearInterval(roleTimer))
   gap: 0.45rem;
   margin-left: auto;
   padding: 0.3rem 0.65rem;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid var(--code-status-border);
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.12);
+  background: var(--code-status-bg);
   font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
-  color: #6ee7b7;
+  color: var(--code-status-text);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .code-card__status .status-dot {
