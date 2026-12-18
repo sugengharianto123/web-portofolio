@@ -169,21 +169,8 @@ watch(
   top: 0;
   z-index: 60;
   height: var(--nav-height);
-  background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  border-bottom: 1px solid transparent;
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.navbar.is-scrolled {
-  border-bottom-color: var(--border);
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.4);
+  padding: 8px clamp(0.75rem, 2vw, 1.5rem);
+  background: transparent;
 }
 
 .navbar__inner {
@@ -193,6 +180,23 @@ watch(
   gap: 1rem;
   height: 100%;
   max-width: 1120px;
+  padding-inline: clamp(0.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.35);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar.is-scrolled .navbar__inner {
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
 }
 
 .brand {
@@ -269,12 +273,13 @@ watch(
 
 .mobile-menu {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  padding: 0.6rem clamp(1.25rem, 4vw, 2rem) 1.15rem;
+  top: calc(100% - 2px);
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
 }
 

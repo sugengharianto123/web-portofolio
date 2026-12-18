@@ -239,6 +239,9 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 /* ---------- Visual kanan ---------- */
 .hero__visual {
   position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 520px;
   min-width: 0;
   padding: 0.75rem;
 }
