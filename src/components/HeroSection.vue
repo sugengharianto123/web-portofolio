@@ -122,7 +122,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
         </div>
         <div class="float-card float-card--bottom" aria-hidden="true">
           <span class="float-card__code">&lt;/&gt;</span>
-          Vue Enthusiast
+          Software Enthusiast
         </div>
       </div>
     </div>
