@@ -4,6 +4,8 @@ import SocialLinks from './SocialLinks.vue'
 import { profile } from '../data/profile'
 
 const year = new Date().getFullYear()
+const footerTagline =
+  'I craft fast, polished, and impactful technology solutions, from software engineering to practical AI.'
 </script>
 
 <template>
@@ -15,13 +17,13 @@ const year = new Date().getFullYear()
             <span class="footer__mark" aria-hidden="true">{{ profile.initials }}</span>
             <span>{{ profile.name }}<b>.</b></span>
           </RouterLink>
-          <p class="footer__tagline">{{ profile.tagline }}</p>
+          <p class="footer__tagline">{{ footerTagline }}</p>
         </div>
         <SocialLinks />
       </div>
 
       <div class="footer__bottom">
-        <p>&copy; {{ year }} {{ profile.name }}. Dibuat dengan Vue 3 &amp; Vite.</p>
+        <p>&copy; {{ year }} {{ profile.name }}. Built with Vue 3 &amp; Vite.</p>
         <p class="footer__links">
           <RouterLink to="/resume">Resume</RouterLink>
           <span aria-hidden="true">·</span>
