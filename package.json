@@ -1,0 +1,21 @@
+{
+  "name": "web-portofolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website portofolio dan resume pribadi berbasis Vue 3 + Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.94.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.4"
+  }
+}
