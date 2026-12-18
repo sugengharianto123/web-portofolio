@@ -10,12 +10,12 @@ export const profile = {
   // ---------- Identitas ----------
   name: 'Sugeng', // GANTI dengan nama Anda
   initials: 'S', // Inisial untuk avatar jika belum ada foto
-  role: 'Web Developer & UI Designer', // GANTI dengan profesi Anda
+  role: 'Software Engineer, AI Manager & Problem Solver', // GANTI dengan profesi Anda
   // Teks yang berganti-ganti di bagian hero:
-  roles: ['Web Developer', 'Frontend Engineer', 'UI/UX Enthusiast'],
+  roles: ['Software Engineer', 'Problem Solver', 'AI Manager'],
 
   tagline:
-    'Saya merancang dan membangun website yang cepat, rapi, dan nyaman digunakan.',
+    'Saya merancang solusi teknologi yang cepat, rapi, dan berdampak — dari software engineering hingga pemanfaatan AI.',
   bio: 'Web developer yang berfokus pada pembuatan website dan aplikasi web yang bersih, cepat, dan mudah digunakan. Terbiasa menangani proses dari riset, desain, pengembangan, hingga deployment.',
   bioSecondary:
     'Saya percaya website yang baik bukan hanya terlihat menarik, tetapi juga mudah diakses dan mampu membantu tujuan bisnis. Saya senang mengubah masalah yang rumit menjadi solusi yang sederhana dan terukur.',
