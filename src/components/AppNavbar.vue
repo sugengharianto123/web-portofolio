@@ -192,6 +192,7 @@ watch(
   justify-content: space-between;
   gap: 1rem;
   height: 100%;
+  max-width: 1120px;
 }
 
 .brand {
