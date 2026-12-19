@@ -1,7 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
-import { ArrowRight, FileText, Orbit, Sparkles } from '@lucide/vue'
+import { ArrowRight, Mail, Orbit, Sparkles } from '@lucide/vue'
 import SocialLinks from './SocialLinks.vue'
 import { useCosmos } from '../composables/useCosmos'
 import { profile } from '../data/profile'
@@ -74,7 +73,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
       <div class="hero__content">
         <p class="hero__telemetry" v-reveal="20">
           <Orbit :size="14" aria-hidden="true" />
-          <span>SECTOR 01 // SURABAYA, ID</span>
+          <span>SURABAYA, INDONESIA</span>
         </p>
 
         <h1 v-reveal="60">
@@ -106,27 +105,23 @@ onBeforeUnmount(() => clearInterval(roleTimer))
             View Projects
             <ArrowRight :size="18" aria-hidden="true" />
           </a>
-          <RouterLink
-            to="/resume"
+          <a
+            href="#contact"
             class="btn btn--ghost btn--magnetic"
             :style="{ transform: `translate(${magSecondary.x}px, ${magSecondary.y}px)` }"
             @mousemove="onMagnet($event, magSecondary)"
             @mouseleave="resetMagnet(magSecondary)"
+            @click="jumpToProjects"
           >
-            <FileText :size="18" aria-hidden="true" />
-            View Resume
-          </RouterLink>
+            <Mail :size="18" aria-hidden="true" />
+            Contact Me
+          </a>
         </div>
 
         <div class="hero__social" v-reveal="300">
           <span>Find me on</span>
           <SocialLinks />
         </div>
-
-        <p class="hero__hint" v-reveal="340">
-          <span class="hero__hint-dot" aria-hidden="true"></span>
-          Click empty space for shockwave
-        </p>
       </div>
 
       <div
@@ -182,7 +177,7 @@ onBeforeUnmount(() => clearInterval(roleTimer))
             <span class="code-dot code-dot--yellow"></span>
             <span class="code-dot code-dot--green"></span>
             <span class="code-card__file">ProblemSolver.java</span>
-            <span class="code-card__hud">ORBIT-01</span>
+            <span class="code-card__hud">JAVA</span>
           </div>
 
           <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">public class</span> <span class="tok-var">ProblemSolver</span> {
@@ -223,11 +218,11 @@ onBeforeUnmount(() => clearInterval(roleTimer))
 
         <div class="float-card float-card--top" aria-hidden="true">
           <Sparkles :size="15" />
-          Zero-gravity clean code
+          Clean &amp; maintainable code
         </div>
         <div class="float-card float-card--bottom" aria-hidden="true">
           <span class="float-card__code">✦</span>
-          Cosmic Problem Solver
+          Full-Stack &amp; Data
         </div>
       </div>
     </div>
@@ -646,6 +641,7 @@ html[data-theme='dark'] .code-card {
 
 .code-card__avatar--img {
   object-fit: cover;
+  object-position: center 22%;
   color: transparent;
   background: var(--code-avatar-bg);
 }

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Website portofolio dan resume pribadi berbasis Vue 3 + Vite",
+  "description": "Website portofolio pribadi berbasis Vue 3 + Vite",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

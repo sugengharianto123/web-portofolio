@@ -3,10 +3,11 @@ import vue from '@vitejs/plugin-vue'
 
 // Normalisasi base path agar selalu diawali dan diakhiri "/"
 function normalizeBase(value, fallback) {
-  if (value === undefined) return fallback
+  if (value === undefined || value === null) return fallback
   const trimmed = String(value).trim()
-  if (!trimmed || trimmed === '/') return '/'
-  return `/${trimmed.replace(/^\/+|\/+$/g, '')}/`
+  if (!trimmed) return fallback
+  const stripped = trimmed.replace(/^\/+|\/+$/g, '')
+  return stripped ? `/${stripped}/` : '/'
 }
 
 // https://vite.dev/config/

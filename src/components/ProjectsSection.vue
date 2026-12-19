@@ -13,9 +13,12 @@ const ACCENT_HEX = {
   emerald: '#10b981',
   amber: '#f59e0b',
   sky: '#0ea5e9',
+  violet: '#8b5cf6',
 }
 
-const projects = computed(() =>
+const activeYear = ref('all')
+
+const allProjects = computed(() =>
   (profile.projects || []).map((p, i) => ({
     ...p,
     index: i,
@@ -27,8 +30,29 @@ const projects = computed(() =>
   })),
 )
 
+const years = computed(() => {
+  const unique = [...new Set(allProjects.value.map((p) => p.year))]
+  return ['all', ...unique]
+})
+
+const projects = computed(() => {
+  if (activeYear.value === 'all') return allProjects.value
+  return allProjects.value.filter((p) => p.year === activeYear.value)
+})
+
 const activeIndex = ref(0)
 const activeProject = computed(() => projects.value[activeIndex.value] || projects.value[0])
+
+function setYearFilter(yr) {
+  activeYear.value = yr
+  activeIndex.value = 0
+}
+
+function arcDropPx(idx, total) {
+  if (total <= 2) return 0
+  const u = (idx / (total - 1)) * 2 - 1
+  return Math.round(u * u * 26)
+}
 
 const githubUrl = computed(
   () => profile.socials.find((social) => social.icon === 'github')?.url,
@@ -67,30 +91,47 @@ function onSectionKey(e) {
       <div class="projects__header">
         <SectionHeading
           eyebrow="Projects"
-          title="Worlds I've built."
-          description="Select an exoplanet along the orbital arc to lock the telescope onto its mission."
+          title="Selected Projects."
+          description="Filter by year or select a project below to inspect key highlights and technologies."
         />
 
-        <div class="planet-pager" aria-label="Switch project planet">
-          <button
-            type="button"
-            class="planet-pager__btn"
-            aria-label="Previous planet"
-            @click="stepPlanet(-1, $event)"
-          >
-            <ArrowLeft :size="16" aria-hidden="true" />
-          </button>
-          <span class="planet-pager__readout">
-            SYS-0{{ activeIndex + 1 }} / 0{{ projects.length }}
-          </span>
-          <button
-            type="button"
-            class="planet-pager__btn"
-            aria-label="Next planet"
-            @click="stepPlanet(1, $event)"
-          >
-            <ArrowRight :size="16" aria-hidden="true" />
-          </button>
+        <div class="projects__controls">
+          <div class="year-tabs" role="tablist" aria-label="Filter projects by year">
+            <button
+              v-for="yr in years"
+              :key="yr"
+              type="button"
+              role="tab"
+              class="year-tab"
+              :class="{ 'year-tab--active': activeYear === yr }"
+              :aria-selected="activeYear === yr"
+              @click="setYearFilter(yr)"
+            >
+              {{ yr === 'all' ? 'All' : yr }}
+            </button>
+          </div>
+
+          <div class="planet-pager" aria-label="Switch project">
+            <button
+              type="button"
+              class="planet-pager__btn"
+              aria-label="Previous project"
+              @click="stepPlanet(-1, $event)"
+            >
+              <ArrowLeft :size="16" aria-hidden="true" />
+            </button>
+            <span class="planet-pager__readout">
+              {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
+            </span>
+            <button
+              type="button"
+              class="planet-pager__btn"
+              aria-label="Next project"
+              @click="stepPlanet(1, $event)"
+            >
+              <ArrowRight :size="16" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -110,18 +151,18 @@ function onSectionKey(e) {
           />
         </svg>
 
-        <div class="galaxy-nodes" role="tablist" aria-label="Project exoplanets">
+        <div class="galaxy-nodes" role="tablist" aria-label="Project list">
           <button
             v-for="(proj, idx) in projects"
             :key="proj.title"
             type="button"
             role="tab"
             class="galaxy-node"
-            :class="[
-              `galaxy-node--${idx + 1}`,
-              { 'galaxy-node--active': activeIndex === idx },
-            ]"
-            :style="{ '--p-color': proj.hex }"
+            :class="{ 'galaxy-node--active': activeIndex === idx }"
+            :style="{
+              '--p-color': proj.hex,
+              '--arc-drop': `${arcDropPx(idx, projects.length)}px`,
+            }"
             :aria-selected="activeIndex === idx"
             @click="selectPlanet(idx, $event)"
           >
@@ -130,7 +171,7 @@ function onSectionKey(e) {
               <span class="galaxy-node__reticle" aria-hidden="true"></span>
             </span>
             <span class="galaxy-node__meta">
-              <small>0{{ idx + 1 }} · {{ proj.year }}</small>
+              <small>{{ String(idx + 1).padStart(2, '0') }} · {{ proj.year }}</small>
               <strong>{{ proj.title }}</strong>
             </span>
           </button>
@@ -180,7 +221,7 @@ function onSectionKey(e) {
         <div class="planetarium__info">
           <div class="planetarium__eyebrow">
             <Compass :size="14" aria-hidden="true" />
-            <span>SECTOR 0{{ activeIndex + 1 }} · {{ activeProject.category }} · {{ activeProject.year }}</span>
+            <span>PROJECT 0{{ activeIndex + 1 }} · {{ activeProject.category }} · {{ activeProject.year }}</span>
           </div>
 
           <h3>{{ activeProject.title }}</h3>
@@ -202,7 +243,7 @@ function onSectionKey(e) {
               class="btn btn--primary"
               @click="triggerWarp(550)"
             >
-              Launch Demo
+              Live Demo
               <ArrowUpRight :size="17" aria-hidden="true" />
             </a>
             <a
@@ -213,15 +254,21 @@ function onSectionKey(e) {
               class="btn btn--ghost"
             >
               <BrandIcon name="github" :size="17" />
-              Inspect Source
+              View Code
             </a>
+            <span
+              v-if="!activeProject.demo && !activeProject.repo && activeProject.scope"
+              class="planetarium__scope"
+            >
+              {{ activeProject.scope }}
+            </span>
           </div>
         </div>
       </div>
 
       <!-- Borderless GitHub Horizon Bar -->
       <div class="projects__footer" v-reveal>
-        <span>More experiments &amp; repositories in orbit</span>
+        <span>More projects, experiments &amp; repositories</span>
         <a
           v-if="githubUrl"
           :href="githubUrl"
@@ -254,6 +301,50 @@ function onSectionKey(e) {
 
 .projects__header :deep(.section-heading) {
   margin-bottom: 0;
+}
+
+.projects__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+
+.year-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.15rem;
+}
+
+.year-tab {
+  position: relative;
+  padding: 0.38rem 0.45rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.year-tab:hover,
+.year-tab--active {
+  color: var(--text);
+}
+
+.year-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--gradient);
 }
 
 .planet-pager {
@@ -317,8 +408,8 @@ function onSectionKey(e) {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  gap: 0.65rem;
 }
 
 .galaxy-node {
@@ -326,16 +417,12 @@ function onSectionKey(e) {
   flex-direction: column;
   align-items: center;
   gap: 0.65rem;
+  margin-top: var(--arc-drop, 0px);
   padding: 0.25rem;
   border: 0;
   background: transparent;
   text-align: center;
   cursor: pointer;
-}
-
-.galaxy-node--1,
-.galaxy-node--4 {
-  margin-top: 1.25rem;
 }
 
 .galaxy-node__sphere {
@@ -651,7 +738,21 @@ function onSectionKey(e) {
 .planetarium__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.8rem;
+}
+
+.planetarium__scope {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--p-color) 42%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--p-color) 10%, var(--surface));
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* ---------- Footer Bar ---------- */
@@ -711,22 +812,24 @@ function onSectionKey(e) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
+  .galaxy-nodes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+
+  .galaxy-selector__arc {
+    display: none;
+  }
+
+  .galaxy-node {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 640px) {
   .galaxy-nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 0.75rem;
-  }
-
-  .galaxy-selector__arc,
-  .galaxy-node--1,
-  .galaxy-node--4 {
-    margin-top: 0;
-  }
-
-  .galaxy-selector__arc {
-    display: none;
   }
 
   .planetarium__stage {

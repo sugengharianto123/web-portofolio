@@ -15,6 +15,7 @@ import {
 } from '@lucide/vue'
 import SectionHeading from './SectionHeading.vue'
 import { useCosmos } from '../composables/useCosmos'
+import { assetUrl } from '../utils/asset'
 import { profile } from '../data/profile'
 
 const { triggerShockwave, setNebulaTint } = useCosmos()
@@ -45,6 +46,33 @@ const planetPhysics = reactive([
 let springRaf = null
 let lastSpringTs = 0
 const activeFocus = ref(-1)
+const crewTilt = ref({ x: 0, y: 0, z: -2.4, hovered: false })
+const explorerMode = ref(false)
+
+function onCrewMove(e) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const rect = e.currentTarget.getBoundingClientRect()
+  const px = (e.clientX - rect.left) / rect.width - 0.5
+  const py = (e.clientY - rect.top) / rect.height - 0.5
+  crewTilt.value = {
+    x: Number((-py * 12).toFixed(2)),
+    y: Number((px * 13).toFixed(2)),
+    z: 0,
+    hovered: true,
+  }
+}
+
+function resetCrewTilt() {
+  crewTilt.value = { x: 0, y: 0, z: -2.4, hovered: false }
+  setNebulaTint('')
+}
+
+function onCrewClick(e) {
+  explorerMode.value = !explorerMode.value
+  const color = explorerMode.value ? '#22d3ee' : '#f59e0b'
+  setNebulaTint(color)
+  if (e?.clientX) triggerShockwave(e.clientX, e.clientY, color)
+}
 
 function startPlanetDrag(idx, e) {
   const p = planetPhysics[idx]
@@ -160,31 +188,67 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Binary Planet System (No Boxes) -->
-        <div class="planet-system" v-reveal="120">
-          <svg
-            class="planet-system__orbit"
-            viewBox="0 0 420 260"
-            fill="none"
-            aria-hidden="true"
-          >
-            <ellipse
-              cx="210"
-              cy="130"
-              rx="192"
-              ry="74"
-              transform="rotate(-12 210 130)"
-              class="planet-system__track"
-            />
-            <ellipse
-              cx="210"
-              cy="130"
-              rx="192"
-              ry="74"
-              transform="rotate(-12 210 130)"
-              class="planet-system__pulse"
-            />
-          </svg>
+        <!-- Right Showcase: Floating Explorer Crew Pass + Binary Planet System -->
+        <div class="about__showcase" v-reveal="120">
+          <div class="crew-stage">
+            <span class="crew-stage__aura" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="crew-card"
+              :class="{ 'crew-card--active': explorerMode }"
+              :style="{
+                transform: `perspective(720px) rotateX(${crewTilt.x}deg) rotateY(${crewTilt.y}deg) rotate(${crewTilt.z}deg) scale(${crewTilt.hovered ? 1.03 : 1})`,
+              }"
+              aria-label="Portrait of Sugeng Harianto"
+              @mouseenter="setNebulaTint('#f59e0b')"
+              @mousemove="onCrewMove"
+              @mouseleave="resetCrewTilt"
+              @click="onCrewClick($event)"
+            >
+              <span class="crew-card__photo-wrap">
+                <img
+                  :src="assetUrl('/sugeng-orbit.jpg')"
+                  alt="Sugeng Harianto"
+                  class="crew-card__photo"
+                  draggable="false"
+                />
+                <span class="crew-card__glint" aria-hidden="true"></span>
+                <span class="crew-card__badge">
+                  <span class="crew-card__dot" aria-hidden="true"></span>
+                  {{ explorerMode ? 'SPIL INTERN' : 'SURABAYA, ID' }}
+                </span>
+              </span>
+              <span class="crew-card__caption">
+                <strong>{{ profile.fullName || profile.name }}</strong>
+                <small>{{ profile.location }}</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="planet-system">
+            <svg
+              class="planet-system__orbit"
+              viewBox="0 0 240 360"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="120"
+                cy="180"
+                rx="82"
+                ry="148"
+                transform="rotate(-12 120 180)"
+                class="planet-system__track"
+              />
+              <ellipse
+                cx="120"
+                cy="180"
+                rx="82"
+                ry="148"
+                transform="rotate(-12 120 180)"
+                class="planet-system__pulse"
+              />
+            </svg>
 
           <div
             v-for="(stat, idx) in profile.stats"
@@ -224,9 +288,10 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <span class="planet-system__hint" aria-hidden="true">
-            Grab &amp; pull planets to test gravity
-          </span>
+            <span class="planet-system__hint" aria-hidden="true">
+              Drag spheres to interact
+            </span>
+          </div>
         </div>
       </div>
 
@@ -270,7 +335,7 @@ onBeforeUnmount(() => {
                   aria-hidden="true"
                 />
               </span>
-              <span class="focus-node__code">0{{ index + 1 }} // ORBIT</span>
+              <span class="focus-node__code">0{{ index + 1 }}</span>
             </div>
             <h4>{{ service.title }}</h4>
             <p>{{ service.description }}</p>
@@ -294,9 +359,9 @@ onBeforeUnmount(() => {
 
 .about__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: clamp(2.25rem, 5vw, 4rem);
+  gap: clamp(2.2rem, 4.5vw, 3.8rem);
 }
 
 .about__text :deep(.section-heading) {
@@ -382,15 +447,165 @@ html[data-theme='dark'] .journey-pill--active {
   color: var(--accent);
 }
 
+/* ---------- Right Showcase: Crew Pass + Diagonal Binary Planets ---------- */
+.about__showcase {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.crew-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.crew-stage__aura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 36px;
+  background: radial-gradient(
+    circle at 45% 40%,
+    color-mix(in srgb, #f59e0b 24%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 48%,
+    transparent 72%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.crew-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 212px;
+  padding: 8px 8px 11px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 52px -24px rgba(15, 23, 42, 0.48),
+    0 14px 30px -18px rgba(245, 158, 11, 0.42);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.crew-card--active {
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow:
+    0 24px 52px -22px rgba(6, 182, 212, 0.55),
+    0 0 0 3px rgba(34, 211, 238, 0.16);
+}
+
+.crew-card__photo-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 13.8;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #141824;
+}
+
+.crew-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.crew-card:hover .crew-card__photo {
+  transform: scale(1.02);
+}
+
+.crew-card__glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 56%,
+    rgba(6, 10, 24, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.crew-card__badge {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(9, 13, 28, 0.7);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.crew-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.crew-card--active .crew-card__dot {
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+.crew-card__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.62rem 0.35rem 0;
+}
+
+.crew-card__caption strong {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.crew-card__caption small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html[data-theme='dark'] .crew-card {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
 /* ---------- Binary Planet System (No Boxes) ---------- */
 .planet-system {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.5rem, 4vw, 3.2rem);
-  min-height: 290px;
-  padding: 1.25rem 0.5rem;
+  gap: 1.45rem;
+  width: 100%;
+  min-height: 360px;
+  padding: 0.5rem 0.25rem 1.85rem;
 }
 
 .planet-system__orbit {
@@ -428,10 +643,13 @@ html[data-theme='dark'] .journey-pill--active {
 }
 
 .planet-node--primary {
-  margin-top: -16px;
+  align-self: flex-start;
+  margin-left: 0.35rem;
 }
 
 .planet-node--secondary {
+  align-self: flex-end;
+  margin-right: 0.35rem;
   animation-delay: -2.75s;
 }
 
@@ -441,8 +659,8 @@ html[data-theme='dark'] .journey-pill--active {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 148px;
-  height: 148px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
   cursor: grab;
   touch-action: none;
@@ -472,20 +690,20 @@ html[data-theme='dark'] .journey-pill--active {
 
 .planet-system__hint {
   position: absolute;
-  bottom: -0.6rem;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
   color: var(--muted);
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .planet-node--secondary .planet-orb {
-  width: 158px;
-  height: 158px;
+  width: 126px;
+  height: 126px;
   background:
     radial-gradient(
       circle at 30% 24%,
@@ -601,7 +819,7 @@ html[data-theme='dark'] .planet-node--secondary .planet-orb__icon {
 
 .planet-orb__value {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.32rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -611,9 +829,9 @@ html[data-theme='dark'] .planet-node--secondary .planet-orb__icon {
 .planet-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  max-width: 190px;
-  margin-top: 0.9rem;
+  gap: 0.12rem;
+  max-width: 175px;
+  margin-top: 0.65rem;
 }
 
 .planet-meta__label {
@@ -785,6 +1003,12 @@ html[data-theme='dark'] .planet-node--secondary .planet-orb__icon {
     grid-template-columns: 1fr;
   }
 
+  .about__showcase {
+    max-width: 580px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
   .constellation-belt {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-top: 0;
@@ -802,13 +1026,23 @@ html[data-theme='dark'] .planet-node--secondary .planet-orb__icon {
 }
 
 @media (max-width: 640px) {
-  .planet-system {
-    flex-wrap: wrap;
-    gap: 2rem;
+  .about__showcase {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
   }
 
-  .planet-node--primary {
-    margin-top: 0;
+  .planet-system {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 0;
+    gap: 1.5rem;
+    padding-bottom: 1.8rem;
+  }
+
+  .planet-node--primary,
+  .planet-node--secondary {
+    align-self: auto;
+    margin: 0;
   }
 
   .constellation-belt {

@@ -2,21 +2,17 @@
 import { assetUrl } from '../utils/asset'
 
 defineProps({
-  size: { type: [Number, String], default: 168 },
+  size: { type: [Number, String], default: 164 },
 })
 </script>
 
 <template>
-  <div
-    class="sun-core"
-    :style="{ width: `${size}px`, height: `${size}px` }"
-  >
+  <div class="sun-core" :style="{ width: `${size}px`, height: `${size}px` }">
     <span class="sun-core__corona" aria-hidden="true"></span>
-    <span class="sun-core__flare" aria-hidden="true"></span>
 
     <img
       :src="assetUrl('/space-sun.png')"
-      alt="The Sun at the center of the tech orbit"
+      alt="The glowing Sun rotating at the center of the tech orbit"
       class="sun-core__img"
       draggable="false"
     />
@@ -31,28 +27,21 @@ defineProps({
   justify-content: center;
 }
 
+/* Soft natural feathered corona glow (no artificial geometric rays) */
 .sun-core__corona {
   position: absolute;
-  inset: -22px;
+  inset: -40%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(253, 224, 71, 0.52) 25%,
-    rgba(245, 158, 11, 0.28) 54%,
+    rgba(253, 224, 71, 0.44) 24%,
+    rgba(245, 158, 11, 0.22) 50%,
+    rgba(234, 88, 12, 0.08) 66%,
     transparent 76%
   );
-  filter: blur(16px);
   pointer-events: none;
-  animation: corona-pulse 4.5s ease-in-out infinite;
-}
-
-.sun-core__flare {
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  pointer-events: none;
-  animation: flare-wave 3.6s ease-out infinite;
+  will-change: transform, opacity;
+  animation: corona-breathe 5.2s ease-in-out infinite;
 }
 
 .sun-core__img {
@@ -62,34 +51,26 @@ defineProps({
   height: 100%;
   object-fit: contain;
   user-select: none;
-  filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.65));
-  animation: sun-rotate 100s linear infinite;
+  will-change: transform;
+  animation: sun-spin 34s linear infinite;
 }
 
-@keyframes corona-pulse {
+@keyframes corona-breathe {
   0%,
   100% {
-    transform: scale(0.95);
+    transform: scale(0.96);
     opacity: 0.78;
   }
   50% {
-    transform: scale(1.08);
-    opacity: 1;
+    transform: scale(1.06);
+    opacity: 0.98;
   }
 }
 
-@keyframes flare-wave {
-  0% {
-    transform: scale(0.94);
-    opacity: 0.65;
+@keyframes sun-spin {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    transform: scale(1.26);
-    opacity: 0;
-  }
-}
-
-@keyframes sun-rotate {
   to {
     transform: rotate(360deg);
   }
@@ -97,7 +78,6 @@ defineProps({
 
 @media (prefers-reduced-motion: reduce) {
   .sun-core__corona,
-  .sun-core__flare,
   .sun-core__img {
     animation: none;
   }

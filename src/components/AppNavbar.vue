@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { FileText, Menu, X } from '@lucide/vue'
+import { Menu, X } from '@lucide/vue'
 import ThemeToggle from './ThemeToggle.vue'
 import BrandMark from './BrandMark.vue'
 import { profile } from '../data/profile'
@@ -119,14 +119,6 @@ watch(
 
       <div class="navbar__actions">
         <ThemeToggle />
-        <RouterLink
-          to="/resume"
-          class="btn btn--primary btn--sm navbar__cta"
-          :class="{ 'is-current': route.name === 'resume' }"
-        >
-          <FileText :size="16" />
-          Resume
-        </RouterLink>
         <button
           type="button"
           class="icon-btn navbar__burger"
@@ -154,14 +146,6 @@ watch(
           >
             {{ link.label }}
           </a>
-          <RouterLink
-            to="/resume"
-            class="btn btn--primary btn--block mobile-menu__cta"
-            @click="menuOpen = false"
-          >
-            <FileText :size="17" />
-            View Resume
-          </RouterLink>
         </nav>
       </div>
     </Transition>
@@ -171,10 +155,11 @@ watch(
 <style scoped>
 .navbar {
   position: sticky;
-  top: 0;
+  top: clamp(12px, 1.6vw, 20px);
   z-index: 60;
-  height: var(--nav-height);
-  padding: 8px clamp(0.75rem, 2vw, 1.5rem);
+  height: 58px;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
   background: transparent;
 }
 
@@ -258,13 +243,9 @@ watch(
   display: none;
 }
 
-.navbar__cta.is-current {
-  filter: saturate(0.9);
-}
-
 .mobile-menu {
   position: absolute;
-  top: calc(100% - 2px);
+  top: calc(100% + 8px);
   left: clamp(0.75rem, 2vw, 1.5rem);
   right: clamp(0.75rem, 2vw, 1.5rem);
   padding: 0.65rem;
@@ -297,10 +278,6 @@ watch(
   background: var(--accent-soft);
 }
 
-.mobile-menu__cta {
-  margin-top: 0.55rem;
-}
-
 .dropdown-enter-active,
 .dropdown-leave-active {
   transition:
@@ -315,8 +292,7 @@ watch(
 }
 
 @media (max-width: 920px) {
-  .nav,
-  .navbar__cta {
+  .nav {
     display: none;
   }
 

@@ -12,12 +12,6 @@ const router = createRouter({
       meta: { title: 'Portofolio' },
     },
     {
-      path: '/resume',
-      name: 'resume',
-      component: () => import('../views/ResumeView.vue'),
-      meta: { title: 'Resume' },
-    },
-    {
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },
@@ -34,7 +28,7 @@ const router = createRouter({
 
 router.afterEach((to) => {
   const page = to.meta?.title
-  document.title = page ? `${page} | ${profile.name}` : `${profile.name} | Portofolio & Resume`
+  document.title = page ? `${page} | ${profile.name}` : `${profile.name} | Portofolio`
 })
 
 export default router

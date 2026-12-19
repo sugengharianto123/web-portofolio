@@ -181,13 +181,15 @@ defineProps({
     aria-hidden="true"
   >
     <rect
-      x="2.2"
-      y="7.2"
-      width="19.6"
-      height="9.6"
-      rx="4.8"
-      stroke="#F80000"
-      stroke-width="2.9"
+      x="2"
+      y="6.8"
+      width="20"
+      height="10.4"
+      rx="5.2"
+      fill="#F80000"
+      fill-opacity="0.12"
+      stroke="#E60000"
+      stroke-width="3.1"
     />
   </svg>
 
@@ -200,9 +202,9 @@ defineProps({
     fill="none"
     aria-hidden="true"
   >
-    <rect x="14.5" y="3" width="5" height="18" rx="1.4" fill="#E6A100" />
-    <rect x="9.5" y="7.5" width="5" height="13.5" rx="1.4" fill="#F2C811" />
-    <rect x="4.5" y="12" width="5" height="9" rx="1.4" fill="#FFE066" />
+    <rect x="14.5" y="3" width="5" height="18" rx="1.4" fill="#B45309" />
+    <rect x="9.5" y="7.5" width="5" height="13.5" rx="1.4" fill="#D97706" />
+    <rect x="4.5" y="12" width="5" height="9" rx="1.4" fill="#F59E0B" />
   </svg>
 
   <!-- Tableau -->

@@ -6,12 +6,12 @@ import { useCosmos } from '../composables/useCosmos'
 const { triggerWarp } = useCosmos()
 
 const sectors = [
-  { id: 'home', code: '01', label: 'Origin' },
+  { id: 'home', code: '01', label: 'Home' },
   { id: 'about', code: '02', label: 'About' },
-  { id: 'skills', code: '03', label: 'Orbit' },
-  { id: 'projects', code: '04', label: 'Galaxy' },
-  { id: 'experience', code: '05', label: 'Logbook' },
-  { id: 'contact', code: '06', label: 'Beacon' },
+  { id: 'skills', code: '03', label: 'Skills' },
+  { id: 'projects', code: '04', label: 'Projects' },
+  { id: 'experience', code: '05', label: 'Experience' },
+  { id: 'contact', code: '06', label: 'Contact' },
 ]
 
 const activeId = ref('home')
@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <aside class="space-rail no-print" aria-label="Cosmic sector navigation">
+  <aside class="space-rail no-print" aria-label="Section navigation">
     <div class="space-rail__track" aria-hidden="true">
       <span class="space-rail__fill" :style="{ height: `${(progress * 100).toFixed(1)}%` }"></span>
     </div>
@@ -74,8 +74,8 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="space-rail__warp"
-      title="Trigger Hyperdrive Warp"
-      aria-label="Trigger Hyperdrive Warp"
+      title="Quick scroll transition"
+      aria-label="Quick scroll transition"
       @click="triggerWarp(900)"
     >
       <Rocket :size="14" aria-hidden="true" />
