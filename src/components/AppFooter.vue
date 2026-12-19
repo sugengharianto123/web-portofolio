@@ -43,7 +43,11 @@ function goToSection(hash) {
     if (!target) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    history.replaceState(null, '', hash)
+    try {
+      history.replaceState(null, '', hash)
+    } catch {
+      /* abaikan bila WebView membatasi replaceState */
+    }
   } else {
     router.push({ path: '/', hash })
   }

@@ -21,6 +21,9 @@ export default defineConfig(({ command, isPreview }) => ({
       ? normalizeBase(process.env.VITE_BASE, '/web-portofolio/')
       : '/',
   plugins: [vue()],
+  build: {
+    target: 'es2020',
+  },
   server: {
     port: 5173,
     host: true,

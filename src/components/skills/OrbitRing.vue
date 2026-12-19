@@ -85,6 +85,7 @@ const ringLabels = computed(() => (props.layer === 'back' ? props.rings : []))
 }
 
 .orbit-track--back {
+  stroke: var(--border-strong);
   stroke: color-mix(in srgb, var(--ring-color) 42%, var(--border-strong));
   stroke-width: 1.35;
   stroke-dasharray: 3.5 7;
@@ -92,6 +93,7 @@ const ringLabels = computed(() => (props.layer === 'back' ? props.rings : []))
 }
 
 .orbit-track--front {
+  stroke: var(--ring-color);
   stroke: color-mix(in srgb, var(--ring-color) 64%, var(--border-strong));
   stroke-width: 1.9;
   opacity: 0.78;
@@ -110,8 +112,11 @@ const ringLabels = computed(() => (props.layer === 'back' ? props.rings : []))
   gap: 5px;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ring-color) 32%, var(--border));
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--ring-color) 32%, var(--border));
+  background: rgba(255, 255, 255, 0.86);
   background: color-mix(in srgb, var(--surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-family: var(--font-mono);
   font-size: 0.64rem;

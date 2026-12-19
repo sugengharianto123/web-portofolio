@@ -192,7 +192,11 @@ function sendMessage(e) {
     const text = encodeURIComponent(
       `Hi ${recipient}, saya ${form.name} (${form.email}).\n[${topicName}]\n\n${form.message}`,
     )
-    window.open(`${whatsappHref.value}?text=${text}`, '_blank', 'noopener,noreferrer')
+    const waUrl = `${whatsappHref.value}?text=${text}`
+    const opened = window.open(waUrl, '_blank', 'noopener,noreferrer')
+    if (!opened) {
+      window.location.href = waUrl
+    }
   } else {
     const subject = encodeURIComponent(`[${topicName}] ${form.name} — Portfolio Inquiry`)
     const body = encodeURIComponent(
@@ -358,7 +362,7 @@ onBeforeUnmount(() => {
               <a
                 v-else-if="node.id === 'whatsapp'"
                 class="sat-quick"
-                :href="`tel:${profile.phone.replace(/\s+/g, '')}`"
+                :href="`tel:${profile.phone.replace(/[^\d+]/g, '')}`"
                 aria-label="Call phone number"
                 title="Call directly"
               >

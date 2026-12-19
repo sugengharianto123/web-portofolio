@@ -75,13 +75,15 @@ const emit = defineEmits(['select', 'hover-enter', 'hover-leave', 'focus-node', 
   border-radius: 50%;
   pointer-events: auto;
   cursor: pointer;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.96), #eef2ff 62%, #e2e8f0 100%);
   background: radial-gradient(
     circle at 30% 24%,
     rgba(255, 255, 255, 0.96),
     color-mix(in srgb, var(--brand) 14%, #f8fafc) 62%,
     color-mix(in srgb, var(--brand) 26%, #e2e8f0) 100%
   );
-  border: 1.5px solid color-mix(in srgb, var(--brand) 52%, var(--border-strong));
+  border: 1.5px solid var(--border-strong);
+  border-color: color-mix(in srgb, var(--brand) 52%, var(--border-strong));
   box-shadow:
     0 10px 24px -10px color-mix(in srgb, var(--brand) 65%, transparent),
     0 0 18px -6px color-mix(in srgb, var(--brand) 40%, transparent),
@@ -93,12 +95,14 @@ const emit = defineEmits(['select', 'hover-enter', 'hover-leave', 'focus-node', 
 }
 
 html[data-theme='dark'] .orb-bubble {
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.24), #16213e 60%, #090e1e 100%);
   background: radial-gradient(
     circle at 30% 24%,
     rgba(255, 255, 255, 0.24),
     color-mix(in srgb, var(--brand) 18%, #16213e) 60%,
     color-mix(in srgb, var(--brand) 30%, #090e1e) 100%
   );
+  border-color: rgba(255, 255, 255, 0.24);
   border-color: color-mix(in srgb, var(--brand) 60%, rgba(255, 255, 255, 0.22));
   box-shadow:
     0 12px 26px -10px color-mix(in srgb, var(--brand) 78%, transparent),
@@ -171,8 +175,11 @@ html[data-theme='dark'] .orb-bubble__shine {
   z-index: 35;
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--border));
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  background: rgba(255, 255, 255, 0.92);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: var(--shadow-sm);
   font-family: var(--font-display);

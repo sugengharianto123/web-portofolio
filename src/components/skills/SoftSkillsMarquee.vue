@@ -94,7 +94,9 @@ defineProps({
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.94rem;
   font-weight: 600;

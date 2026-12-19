@@ -14,7 +14,10 @@ const orbitStageRef = ref(null)
 const activeCategory = ref('all')
 const activeSkillId = ref(SKILLS.find((s) => s.id === 'laravel')?.id || SKILLS[0].id)
 const hoverPaused = ref(false)
-const userPaused = ref(false)
+const osReducedMotion =
+  typeof window !== 'undefined' &&
+  Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
+const userPaused = ref(osReducedMotion)
 
 const categories = computed(() => {
   const counts = new Map()

@@ -48,6 +48,7 @@ let rafId = null
 let lastTs = 0
 let isInView = false
 let reducedMotion = false
+let userSpinOverride = false
 let visObserver = null
 let resizeObserver = null
 
@@ -306,6 +307,7 @@ function shockNode(id, color) {
 }
 
 function spinBoost(e) {
+  userSpinOverride = true
   dragVelocity = ORBIT_CONFIG.spinBoostVelocity
   if (e?.clientX) triggerShockwave(e.clientX, e.clientY, activeBrandColor.value)
   syncRaf()
@@ -333,8 +335,12 @@ function onStagePointerUp() {
   isDragging.value = false
 }
 
+function motionDisabled() {
+  return reducedMotion && !userSpinOverride
+}
+
 function tick(ts) {
-  if (!isInView || document.hidden || reducedMotion) {
+  if (!isInView || document.hidden || motionDisabled()) {
     rafId = null
     lastTs = 0
     return
@@ -359,7 +365,7 @@ function tick(ts) {
 }
 
 function syncRaf() {
-  if (reducedMotion || !isInView || document.hidden) {
+  if (motionDisabled() || !isInView || document.hidden) {
     if (rafId) {
       cancelAnimationFrame(rafId)
       rafId = null
@@ -372,6 +378,16 @@ function syncRaf() {
     rafId = requestAnimationFrame(tick)
   }
 }
+
+watch(
+  () => props.userPaused,
+  (paused) => {
+    if (!paused) {
+      userSpinOverride = true
+      syncRaf()
+    }
+  },
+)
 
 watch(
   () => [props.activeCategory, props.activeSkillId],

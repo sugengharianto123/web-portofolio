@@ -446,12 +446,35 @@ function drawFrame(dt, nowMs) {
 let lastTs = 0
 
 function loop() {
+  if (document.hidden) {
+    rafId = null
+    lastTs = 0
+    return
+  }
   const nowMs = performance.now()
   const dt = lastTs ? Math.min((nowMs - lastTs) / 1000, 0.05) : 0.016
   lastTs = nowMs
   try {
     drawFrame(dt, nowMs)
   } finally {
+    if (!document.hidden && !reducedMotion) {
+      rafId = requestAnimationFrame(loop)
+    } else {
+      rafId = null
+    }
+  }
+}
+
+function handleVisibility() {
+  if (reducedMotion) return
+  if (document.hidden) {
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = null
+    }
+    lastTs = 0
+  } else if (!rafId) {
+    lastTs = 0
     rafId = requestAnimationFrame(loop)
   }
 }
@@ -461,7 +484,7 @@ function resize() {
   if (!canvas) return
   width = window.innerWidth
   height = window.innerHeight
-  dpr = Math.min(window.devicePixelRatio || 1, 2)
+  dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2)
   canvas.width = width * dpr
   canvas.height = height * dpr
   ctx = canvas.getContext('2d')
@@ -545,6 +568,7 @@ onMounted(() => {
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('pointerdown', onPointerDown, { passive: true })
   document.addEventListener('mouseleave', onPointerLeave)
+  document.addEventListener('visibilitychange', handleVisibility)
 })
 
 onBeforeUnmount(() => {
@@ -554,6 +578,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('pointerdown', onPointerDown)
   document.removeEventListener('mouseleave', onPointerLeave)
+  document.removeEventListener('visibilitychange', handleVisibility)
 })
 </script>
 
@@ -587,52 +612,63 @@ onBeforeUnmount(() => {
 .universe__nebula {
   position: absolute;
   border-radius: 50%;
-  filter: blur(78px);
   transition: background 0.6s ease;
 }
 
 .universe__nebula--one {
   --tint: #6366f1;
-  top: -16%;
-  right: -8%;
-  width: 660px;
-  height: 660px;
+  top: -18%;
+  right: -10%;
+  width: 720px;
+  height: 720px;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--tint) 18%, transparent) 0%,
-    rgba(139, 92, 246, 0.08) 45%,
-    transparent 72%
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(139, 92, 246, 0.06) 44%,
+    transparent 70%
+  );
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--tint) 15%, transparent) 0%,
+    rgba(139, 92, 246, 0.06) 44%,
+    transparent 70%
   );
 }
 
 .universe__nebula--two {
-  bottom: -20%;
-  left: -10%;
-  width: 580px;
-  height: 580px;
+  bottom: -22%;
+  left: -12%;
+  width: 640px;
+  height: 640px;
   background: radial-gradient(
     circle,
-    rgba(6, 182, 212, 0.13) 0%,
-    rgba(79, 70, 229, 0.06) 45%,
-    transparent 72%
+    rgba(6, 182, 212, 0.11) 0%,
+    rgba(79, 70, 229, 0.05) 44%,
+    transparent 70%
   );
 }
 
 html[data-theme='dark'] .universe__nebula--one {
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--tint) 24%, transparent) 0%,
-    rgba(139, 92, 246, 0.12) 45%,
-    transparent 72%
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(139, 92, 246, 0.09) 44%,
+    transparent 70%
+  );
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--tint) 20%, transparent) 0%,
+    rgba(139, 92, 246, 0.09) 44%,
+    transparent 70%
   );
 }
 
 html[data-theme='dark'] .universe__nebula--two {
   background: radial-gradient(
     circle,
-    rgba(6, 182, 212, 0.17) 0%,
-    rgba(79, 70, 229, 0.08) 45%,
-    transparent 72%
+    rgba(6, 182, 212, 0.14) 0%,
+    rgba(79, 70, 229, 0.07) 44%,
+    transparent 70%
   );
 }
 </style>

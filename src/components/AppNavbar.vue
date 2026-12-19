@@ -42,7 +42,11 @@ function handleNav(hash) {
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       block: 'start',
     })
-    history.replaceState(null, '', hash)
+    try {
+      history.replaceState(null, '', hash)
+    } catch {
+      /* abaikan bila WebView membatasi replaceState */
+    }
   } else {
     router.push({ path: '/', hash })
   }

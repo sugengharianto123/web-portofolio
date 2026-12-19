@@ -5,7 +5,9 @@
  */
 export const reveal = {
   mounted(el, binding) {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
     if (prefersReduced || !('IntersectionObserver' in window)) return
 
     const delay = typeof binding.value === 'number' ? binding.value : (binding.value?.delay ?? 0)
@@ -22,7 +24,7 @@ export const reveal = {
           }
         })
       },
-      { threshold: 0.1, rootMargin: '0px 0px -48px 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px -12px 0px' },
     )
 
     observer.observe(el)
