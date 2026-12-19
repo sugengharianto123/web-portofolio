@@ -32,6 +32,8 @@ jobs:
       - name: Siapkan GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Install dependensi
         run: npm ci
