@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Sparkles } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Lock, Sparkles } from '@lucide/vue'
 import SectionHeading from './SectionHeading.vue'
 import BrandIcon from './BrandIcon.vue'
 import { useCosmos } from '../composables/useCosmos'
@@ -16,13 +16,23 @@ const ACCENT_HEX = {
   violet: '#8b5cf6',
 }
 
-const activeYear = ref('all')
+const GROUP_FILTERS = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'Internship', label: 'Internship' },
+  { id: 'AI & Data', label: 'AI & Data' },
+  { id: 'Web & UI', label: 'Web & UI' },
+  { id: 'all', label: 'All' },
+]
+
+const spotlightRef = ref(null)
+const activeFilter = ref('featured')
 
 const allProjects = computed(() =>
   (profile.projects || []).map((p, i) => ({
     ...p,
     index: i,
     hex: ACCENT_HEX[p.accent] || '#6366f1',
+    groups: Array.isArray(p.groups) ? p.groups : [],
     slug: p.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
@@ -30,22 +40,42 @@ const allProjects = computed(() =>
   })),
 )
 
-const years = computed(() => {
-  const unique = [...new Set(allProjects.value.map((p) => p.year))]
-  return ['all', ...unique]
-})
+function filterList(filterId) {
+  if (filterId === 'all') return allProjects.value
+  if (filterId === 'featured') return allProjects.value.filter((p) => p.featured)
+  return allProjects.value.filter((p) => p.groups.includes(filterId))
+}
 
-const projects = computed(() => {
-  if (activeYear.value === 'all') return allProjects.value
-  return allProjects.value.filter((p) => p.year === activeYear.value)
-})
+const filterTabs = computed(() =>
+  GROUP_FILTERS.map((f) => ({
+    ...f,
+    count: filterList(f.id).length,
+  })),
+)
+
+const projects = computed(() => filterList(activeFilter.value))
+const showArcSelector = computed(() => projects.value.length > 0 && projects.value.length <= 5)
 
 const activeIndex = ref(0)
 const activeProject = computed(() => projects.value[activeIndex.value] || projects.value[0])
 
-function setYearFilter(yr) {
-  activeYear.value = yr
+function setCategoryFilter(filterId) {
+  activeFilter.value = filterId
   activeIndex.value = 0
+}
+
+function openFromGrid(proj, e) {
+  const idxInActive = projects.value.findIndex((p) => p.title === proj.title)
+  if (idxInActive !== -1) {
+    activeIndex.value = idxInActive
+  } else {
+    activeFilter.value = 'all'
+    activeIndex.value = proj.index
+  }
+  setNebulaTint(proj.hex)
+  if (e?.clientX) triggerShockwave(e.clientX, e.clientY, proj.hex)
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+  spotlightRef.value?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
 }
 
 function arcDropPx(idx, total) {
@@ -92,22 +122,23 @@ function onSectionKey(e) {
         <SectionHeading
           eyebrow="Projects"
           title="Selected Projects."
-          description="Filter by year or select a project below to inspect key highlights and technologies."
+          description="Browse featured internship and thesis work above, or scan the full project index below."
         />
 
         <div class="projects__controls">
-          <div class="year-tabs" role="tablist" aria-label="Filter projects by year">
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
             <button
-              v-for="yr in years"
-              :key="yr"
+              v-for="tab in filterTabs"
+              :key="tab.id"
               type="button"
               role="tab"
-              class="year-tab"
-              :class="{ 'year-tab--active': activeYear === yr }"
-              :aria-selected="activeYear === yr"
-              @click="setYearFilter(yr)"
+              class="filter-tab"
+              :class="{ 'filter-tab--active': activeFilter === tab.id }"
+              :aria-selected="activeFilter === tab.id"
+              @click="setCategoryFilter(tab.id)"
             >
-              {{ yr === 'all' ? 'All' : yr }}
+              <span>{{ tab.label }}</span>
+              <span class="filter-tab__count">{{ tab.count }}</span>
             </button>
           </div>
 
@@ -135,8 +166,8 @@ function onSectionKey(e) {
         </div>
       </div>
 
-      <!-- Orbital Planet Selector Rail -->
-      <div class="galaxy-selector" v-reveal="60">
+      <!-- Spacious Orbital Selector Arc (only shown for focused sets <= 5 items) -->
+      <div v-if="showArcSelector" class="galaxy-selector" v-reveal="60">
         <svg
           class="galaxy-selector__arc"
           viewBox="0 0 1000 90"
@@ -151,7 +182,7 @@ function onSectionKey(e) {
           />
         </svg>
 
-        <div class="galaxy-nodes" role="tablist" aria-label="Project list">
+        <div class="galaxy-nodes" role="tablist" aria-label="Filtered project list">
           <button
             v-for="(proj, idx) in projects"
             :key="proj.title"
@@ -178,9 +209,10 @@ function onSectionKey(e) {
         </div>
       </div>
 
-      <!-- Holographic Planetarium Viewport (No Mainstream Card Box) -->
+      <!-- Holographic Planetarium Spotlight -->
       <div
         v-if="activeProject"
+        ref="spotlightRef"
         class="planetarium"
         :style="{ '--p-color': activeProject.hex }"
         v-reveal="100"
@@ -221,7 +253,8 @@ function onSectionKey(e) {
         <div class="planetarium__info">
           <div class="planetarium__eyebrow">
             <Compass :size="14" aria-hidden="true" />
-            <span>PROJECT 0{{ activeIndex + 1 }} · {{ activeProject.category }} · {{ activeProject.year }}</span>
+            <span>{{ String(activeIndex + 1).padStart(2, '0') }} · {{ activeProject.category }} · {{ activeProject.year }}</span>
+            <span v-if="activeProject.featured" class="eyebrow-badge">Featured</span>
           </div>
 
           <h3>{{ activeProject.title }}</h3>
@@ -259,10 +292,54 @@ function onSectionKey(e) {
             <span
               v-if="!activeProject.demo && !activeProject.repo && activeProject.scope"
               class="planetarium__scope"
+              :class="{ 'planetarium__scope--nda': activeProject.access === 'nda' }"
             >
-              {{ activeProject.scope }}
+              <Lock v-if="activeProject.access === 'nda'" :size="13" aria-hidden="true" />
+              <span>{{ activeProject.scope }}</span>
             </span>
           </div>
+        </div>
+      </div>
+
+      <!-- Scannable Full Project Index Grid -->
+      <div class="project-index" v-reveal="80">
+        <div class="project-index__head">
+          <h4>All Projects ({{ allProjects.length }})</h4>
+          <span>Select any project to inspect details above</span>
+        </div>
+
+        <div class="project-index__grid" role="list" aria-label="Full project index">
+          <button
+            v-for="proj in allProjects"
+            :key="proj.title"
+            type="button"
+            role="listitem"
+            class="index-card"
+            :class="{ 'index-card--active': activeProject?.title === proj.title }"
+            :style="{ '--p-color': proj.hex }"
+            @click="openFromGrid(proj, $event)"
+          >
+            <div class="index-card__top">
+              <span class="index-card__id">
+                <span class="index-card__dot" aria-hidden="true"></span>
+                {{ String(proj.index + 1).padStart(2, '0') }} · {{ proj.year }}
+              </span>
+              <span class="index-card__badges">
+                <span v-if="proj.featured" class="mini-badge mini-badge--featured">Featured</span>
+                <span v-if="proj.access === 'nda'" class="mini-badge">
+                  <Lock :size="10" aria-hidden="true" />
+                  NDA
+                </span>
+              </span>
+            </div>
+
+            <strong>{{ proj.title }}</strong>
+            <small class="index-card__cat">{{ proj.category }}</small>
+
+            <div class="index-card__tags">
+              <span v-for="tag in proj.tags.slice(0, 3)" :key="tag">{{ tag }}</span>
+            </div>
+          </button>
         </div>
       </div>
 
@@ -310,17 +387,21 @@ function onSectionKey(e) {
   gap: 1rem 1.4rem;
 }
 
-.year-tabs {
+.filter-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem 0.65rem;
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.15rem;
 }
 
-.year-tab {
+.filter-tab {
   position: relative;
-  padding: 0.38rem 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.35rem;
   border: 0;
   background: transparent;
   font-family: var(--font-mono);
@@ -328,15 +409,16 @@ function onSectionKey(e) {
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
-.year-tab:hover,
-.year-tab--active {
+.filter-tab:hover,
+.filter-tab--active {
   color: var(--text);
 }
 
-.year-tab--active::after {
+.filter-tab--active::after {
   content: '';
   position: absolute;
   left: 0;
@@ -345,6 +427,24 @@ function onSectionKey(e) {
   height: 2px;
   border-radius: 99px;
   background: var(--gradient);
+}
+
+.filter-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.66rem;
+  color: var(--text-soft);
+}
+
+.filter-tab--active .filter-tab__count {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .planet-pager {
@@ -361,7 +461,9 @@ function onSectionKey(e) {
   height: 36px;
   border: 1px solid var(--border);
   border-radius: 50%;
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 75%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--text);
   transition:
@@ -692,7 +794,8 @@ function onSectionKey(e) {
 
 /* ---------- Telemetry Info ---------- */
 .planetarium__eyebrow {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.65rem;
@@ -702,6 +805,15 @@ function onSectionKey(e) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--p-color);
+}
+
+.eyebrow-badge {
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
 }
 
 .planetarium__info h3 {
@@ -745,14 +857,174 @@ function onSectionKey(e) {
 .planetarium__scope {
   display: inline-flex;
   align-items: center;
-  padding: 0.42rem 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--p-color) 42%, var(--border));
+  gap: 0.42rem;
+  padding: 0.44rem 0.92rem;
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--p-color) 42%, var(--border));
   border-radius: 999px;
+  background: var(--surface-2);
   background: color-mix(in srgb, var(--p-color) 10%, var(--surface));
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.planetarium__scope--nda svg {
+  flex-shrink: 0;
+  color: var(--p-color);
+}
+
+/* ---------- Scannable Project Index Grid ---------- */
+.project-index {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-index__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.project-index__head h4 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.project-index__head span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.project-index__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.index-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.32rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.index-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--p-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.index-card--active {
+  border-color: var(--p-color);
+  box-shadow:
+    0 0 0 1px var(--p-color),
+    0 12px 24px -16px var(--p-color);
+}
+
+.index-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.index-card__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.index-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--p-color);
+}
+
+.index-card__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.14rem 0.48rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.mini-badge--featured {
+  border-color: color-mix(in srgb, var(--p-color) 40%, var(--border));
+  background: color-mix(in srgb, var(--p-color) 12%, var(--surface));
+  color: var(--text);
+}
+
+.index-card strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.index-card__cat {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.index-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.index-card__tags span {
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--text-soft);
 }
 
 /* ---------- Footer Bar ---------- */
@@ -814,7 +1086,7 @@ function onSectionKey(e) {
   }
 
   .galaxy-nodes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem 0.75rem;
   }
 
@@ -828,6 +1100,10 @@ function onSectionKey(e) {
 }
 
 @media (max-width: 640px) {
+  .project-index__grid {
+    grid-template-columns: 1fr;
+  }
+
   .galaxy-nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -183,8 +183,8 @@ onBeforeUnmount(() => clearInterval(roleTimer))
           <pre class="code-card__body" aria-hidden="true"><code><span class="tok-key">public class</span> <span class="tok-var">ProblemSolver</span> {
   <span class="tok-type">String</span> <span class="tok-prop">name</span> = <span class="tok-str">"{{ codeCard.name }}"</span>;
   <span class="tok-type">String</span> <span class="tok-prop">role</span> =
-      <span class="tok-str">"Software engineer, AI Manager &amp; "</span> +
-      <span class="tok-str">"problem solver"</span>;
+      <span class="tok-str">"Software Engineer, Problem Solver "</span> +
+      <span class="tok-str">"&amp; AI-Augmented Developer"</span>;
   <span class="tok-type">String</span>[] <span class="tok-prop">stack</span> = {<template v-for="(tech, index) in codeCard.stack" :key="tech"><span class="tok-str">"{{ tech }}"</span>{{ index < codeCard.stack.length - 1 ? ',' : '' }}{{ index === 2 ? '\n                    ' : index < codeCard.stack.length - 1 ? ' ' : '' }}</template>};
   <span class="tok-type">String</span> <span class="tok-prop">location</span> = <span class="tok-str">"{{ codeCard.location }}"</span>;
 }</code></pre>

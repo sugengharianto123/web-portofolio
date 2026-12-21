@@ -10,13 +10,13 @@ export const profile = {
   name: 'Sugeng',
   fullName: 'Sugeng Harianto',
   initials: 'S', // Inisial untuk avatar jika belum ada foto
-  role: 'Software Engineer, AI Manager & Problem Solver',
+  role: 'Software Engineer, Problem Solver & AI-Augmented Developer',
   // Teks yang berganti-ganti di bagian hero:
-  roles: ['Software Engineer', 'Problem Solver', 'AI Manager'],
+  roles: ['Software Engineer', 'Problem Solver', 'AI-Augmented Developer'],
 
   tagline:
-    'I build fast, clean, and impactful tech solutions—from software engineering to automation and AI.',
-  bio: 'Information Systems graduate from Airlangga University (GPA 3.62), currently working as a Software Engineer Intern at PT Salam Pacific Indonesia Lines (SPIL). No full-time experience yet—focused on building web apps, automating workflows, and turning operational data into insight.',
+    'I build fast, clean, and practical tech solutions—combining software engineering, automation, and AI-assisted workflows.',
+  bio: 'Information Systems graduate from Universitas Airlangga (GPA 3.62), currently interning as a Software Engineer at PT Salam Pacific Indonesia Lines (SPIL). I build web applications, automate operational workflows, and turn data into clear dashboards—combining solid fundamentals with AI-assisted development.',
   bioSecondary: '',
 
   location: 'Surabaya, Indonesia',
@@ -130,7 +130,7 @@ export const profile = {
     Go: {
       logo: 'go',
       color: '#00add8',
-      context: 'Backend services & university engineering projects',
+      context: 'Backend fundamentals & REST API coursework practice',
     },
     Python: {
       logo: 'python',
@@ -145,7 +145,7 @@ export const profile = {
     Java: {
       logo: 'java',
       color: '#ea2d2e',
-      context: 'Object-oriented backend & academic systems',
+      context: 'Object-oriented programming & Android coursework logic',
     },
     'Tailwind CSS': {
       logo: 'tailwind',
@@ -165,7 +165,7 @@ export const profile = {
     Oracle: {
       logo: 'oracle',
       color: '#f80000',
-      context: 'Enterprise relational database & operational queries',
+      context: 'Relational database querying & enterprise SQL fundamentals',
     },
     'Power BI': {
       logo: 'powerbi',
@@ -180,7 +180,7 @@ export const profile = {
     'Android Native': {
       logo: 'android',
       color: '#3ddc84',
-      context: 'Native Android mobile apps using Java & Android SDK',
+      context: 'Android app coursework using Java & Android Studio',
     },
     Docker: {
       logo: 'docker',
@@ -219,13 +219,18 @@ export const profile = {
 
   // ---------- Proyek ----------
   // accent: indigo | sky | violet | emerald | amber
+  // groups: 'Internship' | 'AI & Data' | 'Web & UI'
+  // access: 'nda' | 'academic' | 'personal' | 'design'
   projects: [
     {
       title: 'Event Management System',
       category: 'PT SPIL · Web Platform',
+      groups: ['Internship'],
+      featured: true,
+      access: 'nda',
       year: '2026',
       accent: 'indigo',
-      scope: 'Internship Project · PT Salam Pacific Indonesia Lines',
+      scope: 'Internal company system · Code & screenshots confidential (NDA)',
       description:
         'Full-featured event management platform built with Laravel 13, Tailwind CSS, and MySQL covering 10+ core modules for scheduling, ticketing, self-service presensi, and certification.',
       highlights: [
@@ -240,9 +245,12 @@ export const profile = {
     {
       title: 'Service Time Depo',
       category: 'PT SPIL · Container Monitoring',
+      groups: ['Internship'],
+      featured: true,
+      access: 'nda',
       year: '2026',
       accent: 'sky',
-      scope: 'Internship Project · PT Salam Pacific Indonesia Lines',
+      scope: 'Internal company system · Code & screenshots confidential (NDA)',
       description:
         'Container monitoring dashboard providing real-time operational data, gate transaction tracking, port and depot filters, and average service time visualization.',
       highlights: [
@@ -255,8 +263,71 @@ export const profile = {
       repo: '',
     },
     {
+      title: 'Django Portal Automation',
+      category: 'PT Triutama · Process Automation',
+      groups: ['Internship'],
+      featured: true,
+      access: 'nda',
+      year: '2025',
+      accent: 'violet',
+      scope: 'Internal company system · Code & screenshots confidential (NDA)',
+      description:
+        'End-to-end Django and Selenium automation system streamlining student data entry into a certification institution web portal alongside document conversion.',
+      highlights: [
+        'Automated web data entry into certification web portals via Selenium',
+        'Document conversion & database processing across 3 core workflows',
+        'Reduced repetitive manual work and minimized human input errors',
+      ],
+      tags: ['Django', 'Python', 'Selenium', 'MySQL'],
+      demo: '',
+      repo: '',
+    },
+    {
+      title: 'Deepfake Face Detection Thesis',
+      category: 'Universitas Airlangga · Computer Vision',
+      groups: ['AI & Data'],
+      featured: true,
+      access: 'academic',
+      year: '2026',
+      accent: 'violet',
+      scope: 'Undergraduate Thesis · Information Systems, Universitas Airlangga',
+      description:
+        'Undergraduate thesis research titled "Detection of Deepfake Face Images Using a Hybrid GAN-Based Discriminator and Vision Transformer."',
+      highlights: [
+        'Explored hybrid GAN-based discriminator combined with Vision Transformer architecture',
+        'Focused on automated detection of manipulated / synthetic face images',
+        'Built as final-year Information Systems research at Universitas Airlangga',
+      ],
+      tags: ['Python', 'Vision Transformer', 'GAN', 'Computer Vision'],
+      demo: '',
+      repo: '',
+    },
+    {
+      title: 'Raw Material Inventory BI',
+      category: 'PT Semen Indonesia · Analytics',
+      groups: ['Internship', 'AI & Data'],
+      featured: true,
+      access: 'nda',
+      year: '2025',
+      accent: 'amber',
+      scope: 'Internal company dashboard · Data & screenshots confidential (NDA)',
+      description:
+        'Interactive Power BI operational dashboard developed to monitor raw material and fuel inventory levels and support data-driven plant decision-making.',
+      highlights: [
+        'Cleaned, analyzed, and transformed plant operational datasets',
+        'Interactive KPI metrics for raw material & fuel stock monitoring',
+        'Improved reporting efficiency for production planning & evaluation',
+      ],
+      tags: ['Power BI', 'Data Analytics', 'ETL', 'KPI Reporting'],
+      demo: '',
+      repo: '',
+    },
+    {
       title: 'Pharmacy Management System',
       category: 'Collaborative Web App',
+      groups: ['Web & UI'],
+      featured: false,
+      access: 'academic',
       year: '2026',
       accent: 'emerald',
       scope: 'Collaborative Project · Web Engineering',
@@ -272,42 +343,11 @@ export const profile = {
       repo: '',
     },
     {
-      title: 'Django Portal Automation',
-      category: 'PT Triutama · Process Automation',
-      year: '2025',
-      accent: 'violet',
-      scope: 'Internship Project · PT Triutama Sistem Indonesia',
-      description:
-        'End-to-end Django and Selenium automation system streamlining student data entry into a certification institution web portal alongside document conversion.',
-      highlights: [
-        'Automated web data entry into certification web portals via Selenium',
-        'Document conversion & database integration across 2+ core workflows',
-        'Reduced repetitive manual work and minimized human input errors',
-      ],
-      tags: ['Django', 'Python', 'Selenium', 'MySQL'],
-      demo: '',
-      repo: '',
-    },
-    {
-      title: 'Raw Material Inventory BI',
-      category: 'PT Semen Indonesia · Analytics',
-      year: '2025',
-      accent: 'amber',
-      scope: 'Internship Project · PT Semen Indonesia (Persero) Tbk.',
-      description:
-        'Interactive Power BI operational dashboard developed to monitor raw material and fuel inventory levels and support data-driven plant decision-making.',
-      highlights: [
-        'Cleaned, analyzed, and transformed plant operational datasets',
-        'Interactive KPI metrics for raw material & fuel stock monitoring',
-        'Improved reporting efficiency for production planning & evaluation',
-      ],
-      tags: ['Power BI', 'Data Analytics', 'ETL', 'KPI Reporting'],
-      demo: '',
-      repo: '',
-    },
-    {
       title: 'Healthcare Appointment Web',
       category: 'Web Application',
+      groups: ['Web & UI'],
+      featured: false,
+      access: 'academic',
       year: '2024',
       accent: 'sky',
       scope: 'Academic Project · Web Development',
@@ -325,6 +365,9 @@ export const profile = {
     {
       title: 'UEFA Champions League Viz',
       category: 'Tableau · Data Visualization',
+      groups: ['AI & Data'],
+      featured: false,
+      access: 'personal',
       year: '2024',
       accent: 'indigo',
       scope: 'Data Analytics Project · Tableau',
@@ -342,6 +385,9 @@ export const profile = {
     {
       title: 'Article Evaluation System',
       category: 'Web Collaboration · Laravel',
+      groups: ['Web & UI'],
+      featured: false,
+      access: 'academic',
       year: '2024',
       accent: 'emerald',
       scope: 'Team Project · Web Development',
@@ -359,6 +405,9 @@ export const profile = {
     {
       title: 'Digital Wallet UI/UX',
       category: 'UI/UX Design · Figma',
+      groups: ['Web & UI'],
+      featured: false,
+      access: 'design',
       year: '2024',
       accent: 'violet',
       scope: 'Design Project · Figma',
@@ -423,11 +472,11 @@ export const profile = {
       accent: '#10b981',
       period: 'Mar 2025 - Jun 2025',
       location: 'Surabaya, Indonesia',
-      highlightStat: '3+ core automation processes',
+      highlightStat: '3 core automation processes',
       description:
         'Training and technology solutions provider focused on educational and digital transformation services.',
       achievements: [
-        'Developed an end-to-end Django and Selenium automation system covering 3+ core processes for automated web data entry, document conversion, and database processing.',
+        'Developed an end-to-end Django and Selenium automation system covering 3 core processes: automated web data entry, document conversion, and database processing.',
         'Reduced repetitive manual effort and human input errors, validated workflows, and documented architecture with cross-functional teams.',
       ],
       tech: ['Django', 'Python', 'Selenium', 'MySQL'],

@@ -75,8 +75,8 @@ export const SKILLS = [
     icon: 'oracle',
     brandColor: '#f80000',
     description:
-      'Enterprise relational database querying, PL/SQL operational views, and real-time depot container data reporting.',
-    usedIn: ['Service Time Depo', 'PT SPIL Operations', 'Enterprise DB Coursework'],
+      'Relational database querying, SQL joins, and enterprise data fundamentals with Oracle.',
+    usedIn: ['Enterprise DB Coursework', 'Operational Query Practice'],
   },
   {
     id: 'powerbi',
@@ -167,7 +167,7 @@ export const SKILLS = [
     icon: 'laravel',
     brandColor: '#ff2d20',
     description:
-      'Full-stack PHP engineering (Laravel 13), Blade & Tailwind UI, queued emails, PDF generation, and clean REST workflows.',
+      'Full-stack PHP web apps (Laravel 13), Blade & Tailwind UI, queued emails, PDF generation, and relational workflows.',
     usedIn: ['Event Management System', 'Service Time Depo', 'Pharmacy Management System'],
   },
   {
@@ -189,8 +189,8 @@ export const SKILLS = [
     icon: 'android',
     brandColor: '#3ddc84',
     description:
-      'Native Android mobile application development in Java with Android Studio, Activity/Fragment lifecycles, and clean layouts.',
-    usedIn: ['Mobile Computing Projects', 'Java Android Tooling'],
+      'Native Android app fundamentals in Java with Android Studio, Activity/Fragment lifecycles, and clean layouts.',
+    usedIn: ['Mobile Computing Coursework', 'Academic Android Projects'],
   },
   {
     id: 'go',
@@ -200,8 +200,8 @@ export const SKILLS = [
     icon: 'go',
     brandColor: '#00add8',
     description:
-      'Fast, strongly-typed backend services, clean REST APIs, and concurrency fundamentals for scalable systems.',
-    usedIn: ['Academic Backend Services', 'API Architecture Practice'],
+      'Strongly-typed backend fundamentals, REST API concepts, and concurrency practice with Go.',
+    usedIn: ['Academic Backend Coursework', 'API Practice Projects'],
   },
   {
     id: 'python',
@@ -233,8 +233,8 @@ export const SKILLS = [
     icon: 'java',
     brandColor: '#ea2d2e',
     description:
-      'Object-oriented architecture, data structures, and Android native application logic for structured software systems.',
-    usedIn: ['Android Native Apps', 'University OOP Systems'],
+      'Object-oriented programming, data structures, and Android coursework logic.',
+    usedIn: ['University OOP Coursework', 'Android Native Projects'],
   },
   {
     id: 'tailwind',
