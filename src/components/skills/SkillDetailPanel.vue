@@ -432,7 +432,8 @@ html[data-theme='dark'] .detail-orb {
 
   .detail-controls {
     width: 100%;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
 
   .ring-index__grid {

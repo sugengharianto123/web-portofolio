@@ -933,30 +933,35 @@ html[data-theme='dark'] .astro-traveler__img {
     position: absolute;
     top: 3.5rem;
     bottom: 2rem;
-    left: 28px;
+    left: 24px;
     width: 0;
     border-left: 1.5px dashed rgba(99, 102, 241, 0.45);
   }
 
   .astro-traveler {
-    left: 30px !important;
-    width: 68px;
-    height: 68px;
+    left: 24px !important;
+    width: 50px;
+    height: 50px;
     transform: translate(-50%, -50%);
   }
 
   .trail-rows {
-    gap: 1.65rem;
+    gap: 1.45rem;
   }
 
   .trail-row {
     grid-template-columns: 1fr;
-    padding-left: 3.6rem;
+    padding-left: 3.9rem;
   }
 
   .trail-row--left .stop-card,
   .trail-row--right .stop-card {
     grid-column: 1;
+  }
+
+  .stop-card {
+    padding: 1.1rem 1.15rem;
+    overflow-wrap: break-word;
   }
 
   .station-col {
@@ -969,6 +974,22 @@ html[data-theme='dark'] .astro-traveler__img {
 
   .accreditation {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .stop-card h3 {
+    font-size: 1.06rem;
+  }
+
+  .edu-orbit {
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .edu-orbit__orb {
+    width: 64px;
+    height: 64px;
   }
 }
 

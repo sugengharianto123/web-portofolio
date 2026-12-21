@@ -1028,21 +1028,37 @@ html[data-theme='dark'] .planet-node--secondary .planet-orb__icon {
 @media (max-width: 640px) {
   .about__showcase {
     grid-template-columns: 1fr;
-    gap: 1.6rem;
+    gap: 1.75rem;
   }
 
   .planet-system {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
     min-height: 0;
-    gap: 1.5rem;
-    padding-bottom: 1.8rem;
+    gap: 1.35rem;
+    padding: 0.5rem 0 2.1rem;
+  }
+
+  .planet-system__orbit {
+    display: none;
   }
 
   .planet-node--primary,
   .planet-node--secondary {
     align-self: auto;
     margin: 0;
+  }
+
+  .planet-orb,
+  .planet-node--secondary .planet-orb {
+    width: 108px;
+    height: 108px;
+  }
+
+  .planet-meta {
+    max-width: 142px;
   }
 
   .constellation-belt {

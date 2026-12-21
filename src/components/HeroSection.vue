@@ -770,24 +770,29 @@ html[data-theme='dark'] .code-card {
 }
 
 @media (max-width: 560px) {
+  .hero__visual {
+    padding-block: 1.2rem 1.4rem;
+  }
+
   .float-card {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.72rem;
+    padding: 0.42rem 0.68rem;
+    font-size: 0.7rem;
   }
 
   .float-card--top {
-    top: -0.8rem;
-    right: 0.4rem;
+    top: 0;
+    right: 0.35rem;
   }
 
   .float-card--bottom {
-    bottom: -1rem;
-    left: 0.15rem;
+    bottom: 0;
+    left: 0.35rem;
   }
 
   .code-card__body {
     padding: 1rem 0.85rem;
     font-size: 0.64rem;
+    -webkit-overflow-scrolling: touch;
   }
 
   .code-card__footer {
@@ -798,8 +803,13 @@ html[data-theme='dark'] .code-card {
     display: none;
   }
 
+  .hero__actions {
+    width: 100%;
+  }
+
   .hero__actions .btn {
-    flex: 1 1 auto;
+    flex: 1 1 140px;
+    justify-content: center;
   }
 }
 </style>

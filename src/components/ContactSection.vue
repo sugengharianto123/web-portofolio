@@ -1133,11 +1133,28 @@ html[data-theme='dark'] .capsule-form {
     display: none;
   }
 
+  .location-pill {
+    max-width: 100%;
+  }
+
+  .sat-node {
+    min-width: 0;
+  }
+
   .sat-card--arc-top,
   .sat-card--arc-upper,
   .sat-card--arc-lower,
   .sat-card--arc-bottom {
     transform: none;
+  }
+
+  .capsule-halo--outer {
+    inset: -6px;
+  }
+
+  .capsule-form {
+    padding: 1.2rem 1.1rem;
+    border-radius: 24px;
   }
 
   .line-grid {

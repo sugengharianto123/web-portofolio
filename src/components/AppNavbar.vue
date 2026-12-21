@@ -186,7 +186,9 @@ watch(
 }
 
 .navbar.is-scrolled .navbar__inner {
+  border-color: var(--border);
   border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 58%, transparent);
   box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.45);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
@@ -302,6 +304,22 @@ watch(
 
   .navbar__burger {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__inner {
+    gap: 0.5rem;
+    padding-inline: 0.8rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.98rem;
+  }
+
+  .navbar__actions {
+    gap: 0.4rem;
   }
 }
 

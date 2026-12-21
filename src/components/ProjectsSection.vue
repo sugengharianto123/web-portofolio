@@ -1100,6 +1100,29 @@ function onSectionKey(e) {
 }
 
 @media (max-width: 640px) {
+  .projects__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem 0.75rem;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab--active::after {
+    bottom: -0.32rem;
+  }
+
   .project-index__grid {
     grid-template-columns: 1fr;
   }
@@ -1109,24 +1132,56 @@ function onSectionKey(e) {
   }
 
   .planetarium__stage {
-    height: 310px;
+    height: 290px;
+    overflow: hidden;
+  }
+
+  .holo-aura {
+    width: 220px;
+    height: 220px;
+  }
+
+  .holo-reticle {
+    width: 236px;
+    height: 236px;
+  }
+
+  .holo-orbit--one {
+    width: 204px;
+    height: 74px;
+  }
+
+  .holo-orbit--two {
+    width: 232px;
+    height: 88px;
   }
 
   .holo-planet {
-    width: 126px;
-    height: 126px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .holo-planet__ring {
+    inset: -12px -30px;
   }
 
   .tech-moon {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.48rem;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translate(102px) rotate(calc(-1 * var(--angle)));
+  }
+
+  .planetarium__scope {
+    border-radius: 16px;
+    line-height: 1.45;
   }
 
   @keyframes counter-spin {
     from {
-      transform: translate(-50%, -50%) rotate(var(--angle)) translate(120px) rotate(calc(-1 * var(--angle))) rotate(0deg);
+      transform: translate(-50%, -50%) rotate(var(--angle)) translate(102px) rotate(calc(-1 * var(--angle))) rotate(0deg);
     }
     to {
-      transform: translate(-50%, -50%) rotate(var(--angle)) translate(120px) rotate(calc(-1 * var(--angle))) rotate(-360deg);
+      transform: translate(-50%, -50%) rotate(var(--angle)) translate(102px) rotate(calc(-1 * var(--angle))) rotate(-360deg);
     }
   }
 }
